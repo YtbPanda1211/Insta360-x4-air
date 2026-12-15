@@ -467,6 +467,9 @@ footer a{color:#b9c6d6}
   <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2.5 19.5L9 7l3.5 6 2.3-3.6 6.7 10.1H2.5z"/><path d="M7 11.5l2 1.6 1.8-1.4"/>
   </symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.5L6.5 10h3L5 16.5h5.5M12 2.5l5.5 7.5h-3l4.5 6.5h-5.5"/><path d="M12 16.5V21.5"/>
+  </symbol>
   <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 3L3 10.5l6.5 2.6L12 20l2.8-6.4L21 3zM9.5 13.1L21 3"/>
   </symbol>
@@ -1110,6 +1113,7 @@ footer a{color:#b9c6d6}
           <tr><td><b>Nắng gắt / bãi biển</b></td><td>-0.3 → -0.7</td><td>Auto (≤400)</td><td>Auto (nhanh)</td><td>Auto hoặc 5500K</td><td>Tránh cháy sáng cát, mặt nước</td></tr>
           <tr><td><b>Trời nhiều mây</b></td><td>0</td><td>Auto</td><td>Auto</td><td>Auto</td><td>AdaptiveTone ON giữ màu đồng đều</td></tr>
           <tr><td><b>Hoàng hôn / bình minh</b></td><td>-0.3</td><td>100–400</td><td>1/100 – 1/250</td><td>5500–6500K</td><td>Thêm Active HDR nếu chênh sáng mạnh</td></tr>
+          <tr><td><b>Rừng rậm / tán lá</b></td><td>-0.3 → -0.7</td><td>Auto (≤800)</td><td>≥ 1/60</td><td>5000–5500K</td><td>Active HDR (≤30fps) + Standard; tránh Vivid kẻo xanh bị cháy</td></tr>
           <tr><td><b>Ngược sáng</b></td><td>0</td><td>Auto</td><td>Auto</td><td>Auto</td><td>Bật Active HDR; để cạnh máy hướng sáng</td></tr>
           <tr><td><b>Phố đêm</b></td><td>0 → +0.3</td><td>800–1600</td><td>1/50 – 1/100</td><td>Auto</td><td>Bật Low Light Stabilization; ISO ≤800 nếu muốn sạch noise</td></tr>
           <tr><td><b>Trong nhà đèn vàng</b></td><td>0</td><td>400–800</td><td>1/50 – 1/100</td><td>3200–4000K</td><td>Cân bằng trắng thủ công là chìa khoá</td></tr>
@@ -1476,6 +1480,29 @@ var scenarios = [
     ]
   },
   {
+    id: 'forest', label: 'Quay trong rừng', icon: 'i-tree',
+    tagline: 'Tia nắng xuyên tán lá, bóng râm xanh thẫm, ẩm ướt và nhiều cành cây sát máy — bộ cài đặt này ưu tiên giữ chi tiết vùng sáng/tối, màu xanh tự nhiên và hình ảnh mượt trên đường mòn gồ ghề.',
+    rows: [
+      ['Preset nhanh', '<b>6K30 · Active HDR · Standard · EV -0.3 · ISO ≤ 800 · WB 5500K · FlowState + Horizon Lock · Stereo</b> — lưu thành <b>Custom Preset</b> để gọi lại bằng 1 chạm'],
+      ['Chế độ', 'Video 360° + <b>Active HDR</b> (cảnh nắng xuyên tán lá) · Single-Lens 4K60 cho POV đi trail không cần dựng · Timelapse cho tia nắng/sương di chuyển'],
+      ['Độ phân giải / FPS', '<b>6K30 + Active HDR</b> là điểm cân bằng nhất (Active HDR chỉ chạy ≤30fps; nếu máy không cho bật ở mức đang chọn, hạ xuống 5.7K30) · <b>8K30</b> khi rừng thưa, trời sáng đều hoặc âm u · 4K60 Single-Lens khi chạy bộ/đạp xe địa hình'],
+      ['Màu &amp; nét', 'Color <b>Standard</b> (Vivid làm xanh lá cháy bão hòa, mất chi tiết tán lá) · Sharpness <b>Low–Medium</b> (lá dày dễ sinh viền răng cưa) · Bitrate <b>High</b> · AdaptiveTone ON để màu đều khi vào/ra vùng nắng'],
+      ['Phơi sáng', '<b>EV -0.3</b> (tới -0.7 nếu có mảng trời cháy) · ISO Auto nhưng giới hạn <b>≤ 800</b> · Shutter Auto, không chậm hơn 1/60 khi đi bộ · Metering <b>Matrix</b>'],
+      ['White Balance', 'Rừng rậm rất dễ ám xanh lá: khóa <b>5000–5500K</b> (bóng râm 5800–6500K để ấm lại da và thân gỗ) · tránh WB Auto khi đi qua lại giữa vùng nắng và bóng'],
+      ['Ổn định', '<b>FlowState + Horizon Lock</b> luôn bật · đường gồ ghề: bật thêm <b>Immersive Shake</b> nếu muốn giữ cảm giác chuyển động · tránh Reframe quá hẹp (FOV nhỏ phóng đại rung)'],
+      ['Âm thanh', '<b>Stereo</b> (giữ tiếng chim, suối, lá xào xạc) · Wind Reduction <b>Auto</b> (rừng kín gió ít, chuyển Strong khi ra sườn đồi) · Direction Focus khi vừa đi vừa dẫn chuyện · gắn mic Air nếu cần giọng sạch'],
+      ['Phụ kiện', 'Gậy 2-trong-1 làm tripod/\"flycam\" xuyên tán · chest/backpack mount cho POV · khăn microfiber + túi hút ẩm silica · 2 pin phụ + thẻ ≥ 256GB (8K30 ~ 88 phút/pin)'],
+      ['Biến thể theo điều kiện', '<b>Tia nắng xuyên lá:</b> EV -0.7 + Active HDR<br><b>Rừng âm u / sau mưa:</b> 8K30 · EV 0 → +0.3 · WB 6000K<br><b>Sương mù:</b> EV +0.3 → +0.7 (máy dễ đo tối), Sharpness Medium để giữ tương phản<br><b>Dưới tán rất tối:</b> 4K30–5.7K30, ISO ≤ 1600, bật Low Light Stabilization']
+    ],
+    tips: [
+      'Giữ gậy cao hơn đầu 30–50cm và tránh để cành/dây leo sát máy dưới ~30cm — đây là vùng ghép (stitch) dễ lộ lỗi nhất khi quay 360°.',
+      'Mỗi lần ra khỏi vùng nắng gắt vào bóng râm, đợi 1–2 giây cho phơi sáng ổn định rồi mới đi tiếp; hoặc khóa EV/WB thủ công cho cả đoạn.',
+      'Rừng ẩm đọng sương lên ống kính: lau bằng khăn microfiber trước mỗi cảnh và xoay camera cho mặt ống kính khô; vết nước làm nhòe cả hai ống kính.',
+      'Rừng không có sóng: tải sẵn bản đồ, kiểm tra firmware và đồng bộ thời gian trước khi đi — máy hoạt động độc lập, không cần điện thoại.',
+      'Sau chuyến đi, rửa bằng nước sạch nếu dính bùn/nước mặn, lau khô rồi mở nắp pin để máy khô hẳn trước khi cất (chuẩn chống nước 15m không thay cho việc bảo quản).'
+    ]
+  },
+  {
     id: 'water', label: 'Bơi, lặn & thể thao nước', icon: 'i-wave',
     tagline: 'Chống nước 15m tiêu chuẩn, 60m với Dive Case — và đường ghép mượt cả dưới nước.',
     rows: [
@@ -1683,5 +1710,5 @@ if ('IntersectionObserver' in window && sections.length){
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a2ec6a2e8909d0',t:'MTc5NzMxMTIzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a2ec6a2e8909d0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a39297fe962ddd',t:'MTc5NzMxODA0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a39297fe962ddd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
