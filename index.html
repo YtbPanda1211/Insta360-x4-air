@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cẩm nang Insta360 X4 Air — Hướng dẫn Setting &amp; Chế độ quay chi tiết</title>
+<meta name="description" content="Hướng dẫn chi tiết cách setting và điều chỉnh chế độ quay trên Insta360 X4 Air cho từng kiểu quay: du lịch, xe máy, thể thao, dưới nước, ban đêm, slow-motion, livestream... Kèm bảng thông số, mẹo và FAQ.">
+<style>
+:root{
+  --bg:#0a0d13;
+  --bg-soft:#0f141c;
+  --surface:#131a24;
+  --surface-2:#1a2331;
+  --line:rgba(255,255,255,.09);
+  --text:#e9eef5;
+  --muted:#96a3b4;
+  --accent:#8ef03c;
+  --accent-2:#25c9c0;
+  --accent-3:#ffd166;
+  --danger:#ff6b6b;
+  --grad:linear-gradient(120deg,#8ef03c 0%,#25c9c0 55%,#3aa0ff 100%);
+  --radius:16px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{padding-left:1.15em}
+li{margin:.28em 0}
+.container{width:min(1160px,92%);margin-inline:auto}
+
+/* ===== Header ===== */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,13,19,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;color:var(--text);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand .logo{
+  width:34px;height:34px;border-radius:10px;background:var(--grad);
+  display:grid;place-items:center;color:#08111a;flex:none;
+}
+.brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav.links{
+  display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;
+}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{
+  color:var(--muted);font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:999px;
+  white-space:nowrap;transition:.2s;
+}
+nav.links a:hover{color:var(--text);background:rgba(255,255,255,.06);text-decoration:none}
+nav.links a.active{color:#0b1307;background:var(--accent)}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:84px 0 72px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-30% -10% auto -10%;height:130%;
+  background:
+    radial-gradient(52% 60% at 82% 18%,rgba(37,201,192,.20),transparent 62%),
+    radial-gradient(46% 55% at 12% 8%,rgba(142,240,60,.16),transparent 62%),
+    radial-gradient(40% 50% at 55% 100%,rgba(58,160,255,.12),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);background:rgba(142,240,60,.1);border:1px solid rgba(142,240,60,.28);
+  padding:6px 12px;border-radius:999px;
+}
+h1{
+  font-size:clamp(2rem,4.6vw,3.35rem);line-height:1.12;font-weight:850;
+  letter-spacing:-.02em;margin:18px 0 16px;
+}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.08rem;color:#c3cedd;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;
+  font-weight:700;font-size:.93rem;border:1px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--grad);color:#07130a}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:#cfd9e6;
+}
+.chip b{color:var(--accent);font-weight:800}
+.hero-art{position:relative;display:grid;place-items:center}
+.hero-art .glow{
+  position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(142,240,60,.22),rgba(37,201,192,.08) 55%,transparent 72%);
+  filter:blur(6px);
+}
+
+/* ===== Sections ===== */
+section{padding:78px 0;position:relative}
+section.alt{background:var(--bg-soft);border-block:1px solid var(--line)}
+.section-head{max-width:72ch;margin-bottom:38px}
+.section-head .kicker{margin-bottom:12px}
+h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2;font-weight:820;letter-spacing:-.015em}
+h3{font-size:1.12rem;font-weight:750;line-height:1.35}
+.section-head p{color:var(--muted);margin-top:12px;font-size:1.02rem}
+
+/* ===== Cards & grids ===== */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;transition:.25s;
+}
+.card:hover{border-color:rgba(142,240,60,.35);transform:translateY(-2px)}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(142,240,60,.12);color:var(--accent);margin-bottom:14px;
+}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.card .kv{margin-top:12px}
+.kv-row{display:flex;gap:10px;padding:7px 0;border-top:1px dashed rgba(255,255,255,.09);font-size:.88rem}
+.kv-row:first-child{border-top:0}
+.kv-row .k{color:var(--accent);font-weight:700;min-width:118px;flex:none}
+.kv-row .v{color:#c9d4e2}
+
+/* ===== Badges ===== */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;
+  padding:4px 10px;border-radius:999px;letter-spacing:.03em;
+}
+.badge-lime{background:rgba(142,240,60,.14);color:var(--accent)}
+.badge-teal{background:rgba(37,201,192,.14);color:#4fe3da}
+.badge-gold{background:rgba(255,209,102,.13);color:var(--accent-3)}
+.badge-blue{background:rgba(58,160,255,.13);color:#7dbcff}
+
+/* ===== Tabs ===== */
+.tab-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab-btn{
+  font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+  padding:10px 18px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--muted);transition:.2s;
+}
+.tab-btn:hover{color:var(--text);border-color:rgba(255,255,255,.22)}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#0b1307}
+.tab-panel{display:none;animation:fade .35s ease}
+.tab-panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Mode cards ===== */
+.mode-card{display:flex;flex-direction:column;gap:0;height:100%}
+.mode-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mode-top .ico{margin-bottom:0}
+.mode-top h3{flex:1}
+.mode-desc{color:#c4cfdd;font-size:.92rem}
+.mode-block{margin-top:14px}
+.mode-block h4{
+  font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-2);
+  margin-bottom:7px;font-weight:800;
+}
+.mode-block ul{color:var(--muted);font-size:.88rem}
+.mode-block li::marker{color:var(--accent-2)}
+
+/* ===== Scenario picker ===== */
+.scenario-wrap{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start}
+.scenario-list{display:flex;flex-direction:column;gap:8px;position:sticky;top:84px}
+.sc-btn{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  font:inherit;font-size:.9rem;font-weight:700;color:#c6d1de;
+  background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px 14px;
+  transition:.18s;
+}
+.sc-btn svg{width:20px;height:20px;flex:none;color:var(--muted);transition:.18s}
+.sc-btn:hover{border-color:rgba(142,240,60,.4);color:var(--text);transform:translateX(2px)}
+.sc-btn.active{background:var(--grad);color:#08130a;border-color:transparent}
+.sc-btn.active svg{color:#08130a}
+.sc-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;min-height:420px;box-shadow:var(--shadow);
+}
+.sc-panel .sc-tagline{color:var(--muted);margin:6px 0 18px;font-size:.97rem}
+.sc-rows{display:grid;gap:0}
+.sc-row{
+  display:grid;grid-template-columns:170px 1fr;gap:14px;
+  padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem;
+}
+.sc-row:first-child{border-top:0}
+.sc-row .k{color:var(--accent);font-weight:800;display:flex;align-items:flex-start;gap:8px}
+.sc-row .k svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--accent-2)}
+.sc-row .v{color:#cdd8e6}
+.sc-row .v b{color:#fff}
+.sc-tips{
+  margin-top:20px;background:rgba(37,201,192,.08);border:1px solid rgba(37,201,192,.25);
+  border-radius:13px;padding:16px 18px;
+}
+.sc-tips h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#55e6dd;margin-bottom:8px}
+.sc-tips ul{font-size:.9rem;color:#c9d6e4}
+.sc-tips li::marker{color:#55e6dd}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+th{
+  background:rgba(255,255,255,.045);color:var(--accent);font-size:.76rem;
+  letter-spacing:.1em;text-transform:uppercase;font-weight:800;white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+td{color:#c9d4e2}
+td b{color:#fff}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.table-note{color:var(--muted);font-size:.82rem;margin-top:10px}
+
+/* ===== Callout ===== */
+.callout{
+  display:flex;gap:14px;background:rgba(142,240,60,.08);
+  border:1px solid rgba(142,240,60,.3);border-radius:14px;padding:18px 20px;
+}
+.callout .ico{width:38px;height:38px;flex:none;border-radius:11px;background:rgba(142,240,60,.16);color:var(--accent);display:grid;place-items:center}
+.callout h3{font-size:.98rem;margin-bottom:4px}
+.callout p{color:#c6d2e0;font-size:.92rem}
+.callout.warn{background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.32)}
+.callout.warn .ico{background:rgba(255,209,102,.16);color:var(--accent-3)}
+.callout.warn h3{color:var(--accent-3)}
+
+/* ===== Checklist ===== */
+.check-list{display:grid;gap:12px}
+.check-item{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 17px}
+.check-item .n{
+  width:27px;height:27px;flex:none;border-radius:9px;background:var(--grad);color:#08130a;
+  font-size:.82rem;font-weight:800;display:grid;place-items:center;
+}
+.check-item h4{font-size:.95rem;margin-bottom:3px}
+.check-item p{color:var(--muted);font-size:.88rem}
+
+/* ===== Camera diagram ===== */
+.diagram-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;place-items:center}
+.diagram-card figcaption{color:var(--muted);font-size:.84rem;margin-top:12px;text-align:center}
+
+/* ===== FAQ ===== */
+.faq-list{display:grid;gap:12px}
+details.faq{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:0 20px;transition:.2s;
+}
+details.faq[open]{border-color:rgba(142,240,60,.35)}
+details.faq summary{
+  cursor:pointer;list-style:none;padding:17px 0;font-weight:750;font-size:1rem;
+  display:flex;align-items:center;gap:12px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .q-ico{
+  width:26px;height:26px;flex:none;border-radius:8px;background:rgba(142,240,60,.13);
+  color:var(--accent);display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+details.faq summary .chev{margin-left:auto;color:var(--muted);transition:.25s;flex:none}
+details.faq[open] summary .chev{transform:rotate(180deg)}
+details.faq .faq-body{padding:0 0 18px 38px;color:var(--muted);font-size:.93rem}
+
+/* ===== Export cards ===== */
+.export-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.export-card h3{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.export-card .plat{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#08130a}
+.export-card ul{font-size:.88rem;color:var(--muted)}
+.export-card li b{color:#fff}
+
+/* ===== Footer ===== */
+footer.site{border-top:1px solid var(--line);padding:46px 0 36px;background:var(--bg-soft)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+footer p,footer li{color:var(--muted);font-size:.87rem}
+footer a{color:#b9c6d6}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:#6f7d8d;font-size:.8rem}
+
+/* ===== Utility ===== */
+.mt-1{margin-top:14px}.mt-2{margin-top:22px}.mt-3{margin-top:32px}
+.text-muted{color:var(--muted)}
+.center{text-align:center}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.divider{height:1px;background:var(--line);margin:32px 0}
+.icon-inline{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.18em}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-art{max-width:380px;margin-inline:auto}
+}
+@media (max-width:880px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .scenario-wrap{grid-template-columns:1fr}
+  .scenario-list{
+    position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;
+  }
+  .sc-btn{width:auto;white-space:nowrap}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav-wrap{gap:10px}
+  .brand small{display:none}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .sc-row{grid-template-columns:1fr;gap:2px}
+  .hero{padding:56px 0 48px}
+}
+
+/* ===== Hero 3D model (CSS 3D, keo de xoay) ===== */
+.scene3d{position:relative;width:100%;max-width:430px;height:540px;margin-inline:auto;perspective:1250px;perspective-origin:50% 40%}
+.shadow3d{position:absolute;left:50%;bottom:34px;width:250px;height:46px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%);filter:blur(7px);pointer-events:none}
+.model3d{position:absolute;left:50%;top:47%;width:120px;height:296px;margin-left:-60px;margin-top:-148px;transform-style:preserve-3d;cursor:grab;transform:rotateX(-14deg) rotateY(26deg);touch-action:none}
+.model3d.dragging{cursor:grabbing}
+.face3d{position:absolute;left:50%;top:50%;background:linear-gradient(155deg,#2b3644,#161e29 55%,#101821);border:1px solid rgba(255,255,255,.09);box-shadow:inset 1px 1px 0 rgba(255,255,255,.08),inset -1px -1px 0 rgba(0,0,0,.35);overflow:hidden}
+.face3d::after{content:"";position:absolute;inset:0;z-index:1;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px);pointer-events:none}
+.f-front{width:120px;height:296px;border-radius:34px;transform:translate(-50%,-50%) translateZ(48px)}
+.f-back{width:120px;height:296px;border-radius:34px;transform:translate(-50%,-50%) rotateY(180deg) translateZ(48px);background:linear-gradient(205deg,#2b3644,#161e29 55%,#101821)}
+.f-right{width:96px;height:296px;border-radius:26px;transform:translate(-50%,-50%) rotateY(90deg) translateZ(60px)}
+.f-left{width:96px;height:296px;border-radius:26px;transform:translate(-50%,-50%) rotateY(-90deg) translateZ(60px)}
+.f-top{width:120px;height:96px;border-radius:28px;transform:translate(-50%,-50%) rotateX(90deg) translateZ(148px);background:linear-gradient(180deg,#303b4a,#1a232e)}
+.f-bottom{width:120px;height:96px;border-radius:28px;transform:translate(-50%,-50%) rotateX(-90deg) translateZ(148px);background:linear-gradient(0deg,#232d3a,#121923)}
+.pill3d{position:absolute;left:50%;top:50%;width:26px;height:296px;border-radius:13px;background:linear-gradient(90deg,#0d141c,#2a3542 45%,#131b25);border:1px solid rgba(255,255,255,.07)}
+.p-c1{transform:translate(-50%,-50%) translate3d(50px,0,38px) rotateY(45deg)}
+.p-c2{transform:translate(-50%,-50%) translate3d(-50px,0,38px) rotateY(-45deg)}
+.p-c3{transform:translate(-50%,-50%) translate3d(50px,0,-38px) rotateY(135deg)}
+.p-c4{transform:translate(-50%,-50%) translate3d(-50px,0,-38px) rotateY(-135deg)}
+/* front details */
+.fdot3d{position:absolute;z-index:2;left:50%;top:104px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#0a0f16;box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}
+.screen3d{position:absolute;z-index:2;left:23px;top:118px;width:74px;height:112px;border-radius:12px;background:linear-gradient(118deg,#0b111a 42%,#1c2836 50%,#0b111a 60%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 2px 10px rgba(0,0,0,.65)}
+.screen-gloss{position:absolute;top:6px;left:8px;width:52px;height:16px;border-radius:50%;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 70%);transform:rotate(-16deg);filter:blur(1.5px)}
+.brand3d{position:absolute;z-index:2;left:0;right:0;top:238px;text-align:center;font-family:"Segoe UI",sans-serif;font-size:9px;letter-spacing:2.2px;color:rgba(255,255,255,.5)}
+.shutter3d{position:absolute;z-index:2;left:50%;top:249px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#394453,#1d2632 72%);border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 9px rgba(0,0,0,.5),inset 0 -4px 7px rgba(0,0,0,.42)}
+.shutter-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.4px solid rgba(142,240,60,.4)}
+.catch-f3d{position:absolute;z-index:2;left:50%;bottom:2px;width:30px;height:9px;margin-left:-15px;border-radius:4px;background:linear-gradient(180deg,#d7e356,#b9c43f);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* back details */
+.grille3d{position:absolute;z-index:2;left:50%;top:112px;width:42px;height:30px;margin-left:-21px;background-image:radial-gradient(circle,#55627400 0 0),radial-gradient(circle at 4px 4px,#4a5668 1.3px,transparent 1.6px);background-size:8px 8px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.brand-vert{position:absolute;z-index:2;left:50%;top:152px;transform:translateX(-50%);writing-mode:vertical-rl;font-family:"Segoe UI",sans-serif;font-size:9px;letter-spacing:2.4px;color:rgba(255,255,255,.42)}
+.led3d{position:absolute;z-index:2;left:50%;bottom:24px;width:22px;height:5px;margin-left:-11px;border-radius:2.5px;background:rgba(226,236,246,.8);box-shadow:0 0 8px rgba(142,240,60,.35)}
+/* side details */
+.mic-hole{position:absolute;z-index:2;left:50%;top:18px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#0a0f16}
+.mic-oval{position:absolute;z-index:2;left:50%;top:30px;width:11px;height:17px;margin-left:-5.5px;border-radius:5.5px;background-image:radial-gradient(circle at 3px 3px,#3c4859 1.1px,transparent 1.4px);background-size:5px 5px;border:1px solid rgba(255,255,255,.08)}
+.btn3d{position:absolute;z-index:2;left:50%;width:26px;height:34px;margin-left:-13px;border-radius:9px;background:linear-gradient(160deg,#333e4c,#1b242f);border:1px solid rgba(255,255,255,.14);box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.35);display:grid;place-items:center;color:#c4cfdd;font-size:12px;font-weight:700}
+.btn-power{top:102px}
+.btn-quick{top:146px}
+.usb-cover{position:absolute;z-index:2;left:50%;top:248px;width:32px;height:13px;margin-left:-16px;border-radius:6px;background:linear-gradient(180deg,#2c3745,#19222c);border:1px solid rgba(255,255,255,.12)}
+.usb-slot{position:absolute;left:50%;top:50%;width:14px;height:5px;margin:-2.5px 0 0 -7px;border-radius:2.5px;background:#0c1219}
+.sw3d{position:absolute;z-index:2;left:50%;width:26px;height:13px;margin-left:-13px;border-radius:5px;background:linear-gradient(180deg,#38434f,#1c2530);border:1px solid rgba(255,255,255,.13);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.sw1{top:128px}.sw2{top:150px}
+/* bottom details */
+.mount3d{position:absolute;z-index:2;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2f3a47,#141c26 75%);border:2px solid rgba(255,255,255,.12)}
+.catch-b3d{position:absolute;z-index:2;left:50%;bottom:3px;width:30px;height:10px;margin-left:-15px;border-radius:5px;background:linear-gradient(180deg,#d7e356,#b9c43f)}
+/* lens stack */
+.lens3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.lens-front3d{transform:translateY(-100px)}
+.lens-back3d{transform:translateY(-100px) rotateY(180deg)}
+.disc3d{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%) translateZ(var(--z))}
+.d1{width:106px;height:106px;--z:50px;background:#0e151e;border:3px solid #303c4b;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.d2{width:97px;height:97px;--z:53.5px;background:#121a25;border:1px solid rgba(255,255,255,.1)}
+.d3{width:88px;height:88px;--z:57px;background:#0d141d}
+.d4{width:77px;height:77px;--z:60px;background:#0a1018}
+.d5{width:65px;height:65px;--z:62.5px;background:#070d13}
+.glass3d{width:54px;height:54px;--z:64.5px;background:radial-gradient(circle at 33% 27%,rgba(210,235,255,.55),rgba(120,160,210,.18) 26%,rgba(16,26,40,.92) 60%,#05080d 100%);box-shadow:inset 0 0 14px rgba(0,0,0,.85),0 0 18px rgba(37,201,192,.12)}
+.glass3d::after{content:"";position:absolute;left:22%;top:17%;width:15px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);transform:rotate(-24deg);filter:blur(1px)}
+.hint3d{position:absolute;left:0;right:0;bottom:2px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.82rem;font-weight:700;color:#9fb0c2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 16px;width:max-content;margin-inline:auto;pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="ic-base" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></g>
+  </defs>
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="2.5" width="10" height="19" rx="4"/><circle cx="12" cy="8" r="2.4"/><circle cx="12" cy="16.2" r="2.4"/><path d="M9.5 21.5h5"/>
+  </symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>
+  </symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M3 8h2M19 8h2M3 16h2M19 16h2"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>
+  </symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2.5L5 13.5h5L9.5 21.5 19 10h-5.5L13 2.5z"/>
+  </symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.6"/><path d="M12 2v2M12 20v2"/>
+  </symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12a7.5 7.5 0 0 1 12.9-5.2M19.5 12a7.5 7.5 0 0 1-12.9 5.2"/><path d="M17.5 2.8v4h-4M6.5 21.2v-4h4"/>
+  </symbol>
+  <symbol id="i-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 16.5h16M6 16.5l1.6-5.2A2 2 0 0 1 9.5 9.8h5a2 2 0 0 1 1.9 1.5l1.6 5.2"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M12 3v4M9.5 4.5L12 7l2.5-2.5"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.8l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3-5.6-3.2-5.6 3.2 1.3-6.3L3 9.4l6.3-.7L12 2.8z"/>
+  </symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="5" width="19" height="14.5" rx="3"/><circle cx="8.2" cy="10" r="1.8"/><path d="M2.5 16.5l5-4.2 4 3.2 3.4-2.7 6.6 5.2"/>
+  </symbol>
+  <symbol id="i-hdr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.4-3.4 4-5.1 7.2-5.1s5.8 1.7 7.2 5.1"/>
+  </symbol>
+  <symbol id="i-burst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="2.5" width="12" height="12" rx="2.5"/><rect x="6.5" y="6.5" width="12" height="12" rx="2.5"/><rect x="10.5" y="10.5" width="11" height="11" rx="2.5"/>
+  </symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/>
+  </symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="7" width="17" height="10" rx="2.6"/><path d="M21.5 10.5v3M6 10.5v3M9.5 10.5v3M13 10.5v3"/>
+  </symbol>
+  <symbol id="i-sd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2.5h9.5L20 7v14a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 5 21V4a1.5 1.5 0 0 1 1-1.5z"/><path d="M9 2.5v6M12 2.5v6M15 3.5v5"/>
+  </symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/>
+  </symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20L15 9M13.5 4.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1 1-2.6zM19.5 12l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8zM6 3.5l.6 1.5 1.5.6-1.5.6L6 7.7l-.6-1.5L3.9 5.6l1.5-.6L6 3.5z"/>
+  </symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 8.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>
+  </symbol>
+  <symbol id="i-moto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17l3.5-6h5l2.5 6M9 11L7 7.5h3.5M14 11h3l1.5 2.5"/><circle cx="16.5" cy="5.5" r="1.6"/>
+  </symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17l4-8h5l-3 8M14.5 9L18.5 17M9.5 9L8 6.5h3.2"/><circle cx="16.2" cy="5.2" r="1.5"/>
+  </symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 19.5L9 7l3.5 6 2.3-3.6 6.7 10.1H2.5z"/><path d="M7 11.5l2 1.6 1.8-1.4"/>
+  </symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 3L3 10.5l6.5 2.6L12 20l2.8-6.4L21 3zM9.5 13.1L21 3"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 10.5L12 3.5l8.5 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>
+  </symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="2.4"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.8 4.8a10 10 0 0 0 0 14.4M19.2 19.2a10 10 0 0 0 0-14.4"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12.5l5 5L19.5 7"/>
+  </symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h10M18 17h2"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="9.5" cy="12" r="1.8"/><circle cx="15.5" cy="17" r="1.8"/>
+  </symbol>
+  <symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 15V3.5M8 7l4-3.5L16 7"/><path d="M4.5 13v5.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13"/>
+  </symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M12 5.5L9.8 3.7M12 5.5l2.2-1.8M12 18.5l-2.2 1.8M12 18.5l2.2 1.8"/>
+  </symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2L4.5 13.5H10L9 22l8.5-11.5H12L13 2z"/>
+  </symbol>
+  <symbol id="i-q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.1-2.6 3.9"/><circle cx="12" cy="17" r="0.4"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
+  </symbol>
+</svg>
+
+<!-- ===== Header ===== -->
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top">
+      <span class="logo"><svg width="20" height="20"><use href="#i-cam"/></svg></span>
+      <span>Insta360 X4 Air<small>Cẩm nang cài đặt</small></span>
+    </a>
+    <nav class="links" id="mainNav">
+      <a href="#bat-dau">Bắt đầu</a>
+      <a href="#che-do">Chế độ quay</a>
+      <a href="#cong-nghe">Công nghệ ảnh</a>
+      <a href="#boi-canh">Theo kiểu quay</a>
+      <a href="#thong-so">Thông số</a>
+      <a href="#am-thanh">Âm thanh &amp; Pin</a>
+      <a href="#hau-ky">Hậu kỳ</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<div id="top"></div>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker"><svg class="icon-inline"><use href="#i-cam"/></svg> Hướng dẫn không chính thức · Cập nhật 12/2026</span>
+      <h1>Setting &amp; điều chỉnh chế độ<br><span class="grad">Insta360 X4 Air</span><br>cho mọi kiểu quay chụp</h1>
+      <p class="lead">Từ du lịch, vlog, xe máy, thể thao dưới nước đến ban đêm, slow-motion và livestream — nắm trọn cách chọn chế độ, độ phân giải, màu sắc, phơi sáng và âm thanh để footage luôn sẵn sàng lên sóng.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#boi-canh"><svg class="icon-inline"><use href="#i-gear"/></svg> Chọn cài đặt theo bối cảnh</a>
+        <a class="btn btn-ghost" href="#che-do"><svg class="icon-inline"><use href="#i-video"/></svg> Xem các chế độ quay</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>8K30fps</b> video 360°</span>
+        <span class="chip"><b>165g</b> siêu nhẹ</span>
+        <span class="chip"><b>29MP</b> ảnh 360°</span>
+        <span class="chip"><b>15m</b> chống nước</span>
+        <span class="chip"><b>180Mbps</b> bitrate tối đa</span>
+        <span class="chip">&ldquo;<b>Pack Light,</b> Shoot 8K&rdquo; &mdash; slogan hộp máy</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="glow"></div>
+      <div class="scene3d" id="scene3d">
+        <div class="shadow3d"></div>
+        <div class="model3d" id="model3d">
+          <div class="pill3d p-c1"></div>
+          <div class="pill3d p-c2"></div>
+          <div class="pill3d p-c3"></div>
+          <div class="pill3d p-c4"></div>
+          <div class="face3d f-top"></div>
+          <div class="face3d f-bottom"><div class="mount3d"></div><div class="catch-b3d"></div></div>
+          <div class="face3d f-left">
+            <div class="mic-hole"></div><div class="mic-oval"></div>
+            <div class="sw3d sw1"></div><div class="sw3d sw2"></div>
+          </div>
+          <div class="face3d f-right">
+            <div class="mic-hole"></div><div class="mic-oval"></div>
+            <div class="btn3d btn-power"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.8 6.5a7.5 7.5 0 1 0 10.4 0"/></svg></div>
+            <div class="btn3d btn-quick">Q</div>
+            <div class="usb-cover"><span class="usb-slot"></span></div>
+          </div>
+          <div class="face3d f-back">
+            <div class="grille3d"></div>
+            <div class="brand-vert">Insta360 X4 Air</div>
+            <div class="led3d"></div>
+          </div>
+          <div class="face3d f-front">
+            <div class="fdot3d"></div>
+            <div class="screen3d"><span class="screen-gloss"></span></div>
+            <div class="brand3d">Insta360</div>
+            <div class="shutter3d"><span class="shutter-ring"></span></div>
+            <div class="catch-f3d"></div>
+          </div>
+          <div class="lens3d lens-front3d">
+            <div class="disc3d d1"></div><div class="disc3d d2"></div><div class="disc3d d3"></div>
+            <div class="disc3d d4"></div><div class="disc3d d5"></div><div class="disc3d glass3d"></div>
+          </div>
+          <div class="lens3d lens-back3d">
+            <div class="disc3d d1"></div><div class="disc3d d2"></div><div class="disc3d d3"></div>
+            <div class="disc3d d4"></div><div class="disc3d d5"></div><div class="disc3d glass3d"></div>
+          </div>
+        </div>
+        <div class="hint3d"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.7"/><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M17.5 2.8v3.8h-3.8M6.5 21.2v-3.8h3.8"/></svg> K&#233;o &#273;&#7875; xoay m&#244; h&#236;nh 3D</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bắt đầu nhanh ===== -->
+<section id="bat-dau" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-check"/></svg> Bước 1</span>
+      <h2>Bắt đầu nhanh: sẵn sàng quay trong 10 phút</h2>
+      <p>Chạy qua checklist này trước buổi quay đầu tiên — nó quyết định chất lượng và độ ổn định của toàn bộ footage sau này. Làm quen nhanh: X4 Air có thân thanh dọc siêu nhẹ <b>165g</b> với <b>hai ống kính fisheye có thể thay thế</b> (trước &amp; sau, cùng nằm phía trên máy), màn hình cảm ứng mặt trước, <b>nút Shutter lớn ngay dưới màn hình</b>, nút nguồn &amp; nút Quick ở cạnh bên, loa và đèn báo mặt sau.</p>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div class="check-list">
+        <div class="check-item"><span class="n">1</span><div><h4>Cập nhật firmware, App &amp; Studio</h4><p>Vào Insta360 App → làm theo thông báo cập nhật, hoặc tải tại insta360.com/download. Firmware mới luôn kèm cải thiện chất ảnh và sửa lỗi.</p></div></div>
+        <div class="check-item"><span class="n">2</span><div><h4>Thẻ nhớ đúng chuẩn</h4><p>microSD <b>UHS-I V30</b>, định dạng <b>exFAT</b>, dung lượng tối đa 1TB — dùng hàng chính hãng (SanDisk, Lexar...). Video 8K cần thẻ ghi nhanh để không bị gián đoạn. Khe microSD nằm trong khoang pin — bóp hai chốt nắp pin vào nhau để mở, trượt thẻ theo chiều in trên khe.</p></div></div>
+        <div class="check-item"><span class="n">3</span><div><h4>Kích hoạt camera trên App</h4><p>Bật Wi-Fi + Bluetooth điện thoại → mở Insta360 App → chọn "X4 Air******" → xác nhận trên màn hình cảm ứng → kích hoạt.</p></div></div>
+        <div class="check-item"><span class="n">4</span><div><h4>Vệ sinh ống kính &amp; bóc miếng dán</h4><p>Lau bằng khăn vi sợi. Lớp phủ mới có ánh đỏ nhẹ là bình thường — thực tế giúp hình ảnh trong và màu sắc đẹp hơn.</p></div></div>
+        <div class="check-item"><span class="n">5</span><div><h4>Lưu sẵn Preset &amp; tuỳ chỉnh nút</h4><p>Settings → Preset: tạo các preset theo bối cảnh hay quay (ví dụ "Đi phượt", "Vlog"). Settings → Customize Buttons: gán chức năng cho nút Quick.</p></div></div>
+        <div class="check-item"><span class="n">6</span><div><h4>Sạc đầy pin &amp; mang thêm</h4><p>Sạc nhanh 0–80% chỉ ~36 phút (củ 9V). Pin 2010mAh quay 8K30 được ~88 phút — mang pin dự phòng cho các buổi quay dài.</p></div></div>
+      </div>
+      <figure class="diagram-card">
+        <svg viewBox="0 0 660 400" width="660" height="400" style="width:100%;height:auto;max-width:660px" role="img" aria-label="Sơ đồ ba mặt của Insta360 X4 Air: mặt trước, cạnh bên và mặt sau">
+          <defs>
+            <linearGradient id="bodyG2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#243043"/><stop offset="1" stop-color="#111925"/>
+            </linearGradient>
+            <radialGradient id="lensG2" cx="35%" cy="30%" r="80%">
+              <stop offset="0" stop-color="#48586f"/><stop offset="55%" stop-color="#141c29"/><stop offset="1" stop-color="#05080d"/>
+            </radialGradient>
+          </defs>
+          <!-- FRONT -->
+          <rect x="245" y="30" width="115" height="310" rx="30" fill="url(#bodyG2)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <circle cx="302" cy="84" r="35" fill="#0b111b" stroke="rgba(255,255,255,.18)"/>
+          <circle cx="302" cy="84" r="26" fill="url(#lensG2)" stroke="#8ef03c" stroke-width="1.2"/>
+          <rect x="263" y="134" width="78" height="108" rx="9" fill="#0c1420" stroke="rgba(255,255,255,.14)"/>
+          <text x="302" y="262" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9" letter-spacing="1.6" fill="rgba(255,255,255,.5)">Insta360</text>
+          <circle cx="302" cy="294" r="17" fill="#232e3f" stroke="rgba(255,255,255,.22)"/>
+          <circle cx="302" cy="294" r="10" fill="none" stroke="rgba(142,240,60,.5)" stroke-width="1.2"/>
+          <rect x="289" y="332" width="26" height="8" rx="4" fill="#c9d94a"/>
+          <!-- SIDE -->
+          <rect x="420" y="60" width="32" height="250" rx="12" fill="url(#bodyG2)" stroke="rgba(255,255,255,.16)" stroke-width="1.3"/>
+          <circle cx="431" cy="84" r="1.8" fill="#4a5668"/><circle cx="440" cy="84" r="1.8" fill="#4a5668"/>
+          <rect x="426" y="108" width="20" height="22" rx="6" fill="#2b3648" stroke="rgba(255,255,255,.18)"/>
+          <rect x="426" y="138" width="20" height="22" rx="6" fill="#2b3648" stroke="rgba(255,255,255,.18)"/>
+          <rect x="428" y="266" width="16" height="9" rx="4" fill="#2b3648"/>
+          <rect x="425" y="292" width="22" height="7" rx="3.5" fill="#2b3648"/>
+          <!-- BACK -->
+          <rect x="515" y="50" width="110" height="290" rx="28" fill="url(#bodyG2)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <circle cx="570" cy="100" r="33" fill="#0b111b" stroke="rgba(255,255,255,.18)"/>
+          <circle cx="570" cy="100" r="24" fill="url(#lensG2)" stroke="#8ef03c" stroke-width="1.2"/>
+          <g fill="#4a5668">
+            <circle cx="560" cy="150" r="1.3"/><circle cx="566" cy="150" r="1.3"/><circle cx="572" cy="150" r="1.3"/><circle cx="578" cy="150" r="1.3"/>
+            <circle cx="563" cy="156" r="1.3"/><circle cx="569" cy="156" r="1.3"/><circle cx="575" cy="156" r="1.3"/>
+            <circle cx="566" cy="162" r="1.3"/><circle cx="572" cy="162" r="1.3"/>
+          </g>
+          <text x="570" y="212" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9" letter-spacing="1.6" fill="rgba(255,255,255,.5)">X4 AIR</text>
+          <rect x="561" y="296" width="18" height="5" rx="2.5" fill="#8ef03c" opacity=".75"/>
+          <!-- captions -->
+          <g font-family="Segoe UI,sans-serif" font-size="9.5" fill="#6f7d8d" letter-spacing="1.5" text-anchor="middle">
+            <text x="302" y="368">M&#7862;T TR&#431;&#7898;C</text>
+            <text x="436" y="368">C&#7840;NH B&#202;N</text>
+            <text x="570" y="368">M&#7862;T SAU</text>
+          </g>
+          <!-- badges -->
+          <circle cx="346" cy="60" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="346" y="63" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9312;</text><circle cx="612" cy="86" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="612" y="89" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9313;</text><circle cx="352" cy="188" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="352" y="191" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9314;</text><circle cx="334" cy="300" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="334" y="303" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9315;</text><circle cx="458" cy="118" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="458" y="121" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9316;</text><circle cx="612" cy="152" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="612" y="155" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9317;</text><circle cx="458" cy="292" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="458" y="295" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9318;</text><circle cx="332" cy="342" r="11" fill="rgba(142,240,60,.16)" stroke="#8ef03c" stroke-width="1.2"/><text x="332" y="345" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#8ef03c">&#9319;</text>
+        </svg>
+        <div class="kv mt-2" style="width:100%">
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9312; &#7888;ng k&#237;nh tr&#432;&#7899;c</span><span class="v">Fisheye c&#243; th&#7875; thay th&#7871; &#8212; m&#7863;t tr&#432;&#7899;c, ph&#237;a tr&#234;n m&#225;y</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9313; &#7888;ng k&#237;nh sau</span><span class="v">Fisheye c&#243; th&#7875; thay th&#7871; &#8212; m&#7863;t sau, c&#249;ng ph&#237;a tr&#234;n (c&#243; loa ngay d&#432;&#7899;i)</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9314; M&#224;n h&#236;nh c&#7843;m &#7913;ng</span><span class="v">Xem tr&#432;&#7899;c, vuot &#273;&#7875; &#273;&#7893;i ch&#7871; &#273;&#7897; &amp; tham s&#7889; (vuot l&#234;n t&#7915; d&#432;&#7899;i &#273;&#7875; xem th&#234;m)</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9315; N&#250;t Shutter</span><span class="v">M&#7863;t tr&#432;&#7899;c, d&#432;&#7899;i m&#224;n h&#236;nh &#8212; ch&#250;p / quay / d&#7915;ng; b&#7845;m khi t&#7855;t m&#225;y = QuickCapture</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9316; Ngu&#7891;n &amp; Quick</span><span class="v">C&#7841;nh b&#234;n &#8212; ngu&#7891;n (nh&#7845;n 2s t&#7855;t m&#225;y) &amp; n&#250;t Quick tu&#7893;i ch&#7913;c n&#259;ng trong Settings &gt; Custom Keys</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9317; Loa &amp; &#272;&#232;n b&#225;o</span><span class="v">M&#7863;t sau d&#432;&#7899;i &#7889;ng k&#237;nh &#8212; &#226;m b&#225;o, tr&#7841;ng th&#225;i ghi/s&#7841;c</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9318; USB-C c&#243; n&#7855;p</span><span class="v">C&#7841;nh b&#234;n &#8212; s&#7841;c nhanh &amp; truy&#7873;n d&#7919; li&#7879;u; &#273;&#243;ng k&#237;n n&#7855;p tr&#432;&#7899;c khi xu&#7889;ng n&#432;&#7899;c</span></div>
+          <div class="kv-row"><span class="k" style="min-width:172px">&#9319; Ch&#226;n 1/4" &amp; Quick Release</span><span class="v">&#272;&#225;y m&#225;y &#8212; g&#7855;n tripod, g&#259;y selfie, ng&#224;m nhanh</span></div>
+        </div>
+        <figcaption>Sơ đồ ba mặt của X4 Air t&#7893;ng h&#7907;p t&#7915; User Manual v&#224; &#7843;nh th&#7841;t: hai &#7889;ng k&#237;nh fisheye n&#7857;m ph&#237;a tr&#234;n (tr&#432;&#7899;c &amp; sau), m&#224;n h&#236;nh + n&#250;t Shutter &#7887; m&#7863;t tr&#432;&#7899;c.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Chế độ quay ===== -->
+<section id="che-do">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-video"/></svg> Bước 2</span>
+      <h2>Toàn bộ chế độ quay &amp; khi nào nên dùng</h2>
+      <p>X4 Air có 3 nhóm chế độ: <b>360 Mode</b> (ghi toàn cảnh 2 ống kính), <b>Single-Lens Mode</b> (một ống kính, góc siêu rộng 170°) và <b>chụp ảnh</b>. Vuốt từ cạnh phải màn hình để vào tham số, vuốt từ dưới lên để xem thêm thiết lập.</p>
+    </div>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-group="modes" data-tab="tab-360" role="tab">Chế độ 360°</button>
+      <button class="tab-btn" data-group="modes" data-tab="tab-1lens" role="tab">Chế độ 1 ống kính</button>
+      <button class="tab-btn" data-group="modes" data-tab="tab-photo" role="tab">Chụp ảnh</button>
+    </div>
+
+    <!-- 360 modes -->
+    <div class="tab-panel active" id="tab-360" data-group="modes">
+      <div class="grid-3">
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-video"/></svg></span><h3>Video 360°</h3><span class="badge badge-lime">8K30</span></div>
+          <p class="mode-desc">Chế độ chủ lực: ghi toàn cảnh 360° để reframe góc nhìn bất kỳ sau khi quay. File INSV, tối đa 180Mbps.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>8K 7680×3840 @30/25/24</li>
+            <li>6K 6016×3008 @50/48/30/25/24</li>
+            <li>4K 3840×1920 @50/48/30/25/24</li>
+          </ul></div>
+          <div class="mode-block"><h4>Cài đặt đề xuất</h4><ul>
+            <li>8K30 ban ngày · 6K30 khi cần tiết kiệm pin/thẻ</li>
+            <li>AdaptiveTone ON, màu Standard, Sharpness Medium/Low</li>
+            <li>Bitrate High để hậu kỳ linh hoạt</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-hdr"/></svg></span><h3>Active HDR</h3><span class="badge badge-teal">≤30fps</span></div>
+          <p class="mode-desc">Video dải tương phản động cao: chuyển tiếp sáng–tối tự nhiên, giữ chi tiết bầu trời và vùng tối. Không giới hạn độ phân giải nhưng tối đa 30fps.</p>
+          <div class="mode-block"><h4>Khi nào dùng</h4><ul>
+            <li>Ngược sáng, chênh sáng mạnh (trời–đất, trong nhà–cửa sổ)</li>
+            <li>Ban ngày nhiều mây hoặc hoàng hôn</li>
+          </ul></div>
+          <div class="mode-block"><h4>Mẹo</h4><ul>
+            <li>Không dùng cho cảnh chuyển động quá nhanh, ánh sáng yếu</li>
+            <li>Ảnh tương ứng: bật <b>HDR Photo</b></li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-frame"/></svg></span><h3>InstaFrame 2.0</h3><span class="badge badge-gold">2 video 1 lần</span></div>
+          <p class="mode-desc">Ghi đồng thời video phẳng đã khung hình sẵn (tới 1080p30, dùng ngay) + video 360° (tới 6K30, dựng lại sau).</p>
+          <div class="mode-block"><h4>2 chế độ khung hình</h4><ul>
+            <li><b>Fixed View</b>: cố định hướng trước/sau/trên/dưới hoặc Custom — hợp gắn xe máy/xe đạp</li>
+            <li><b>Selfie View</b>: tự nhận diện &amp; bám chủ thể gần nhất</li>
+          </ul></div>
+          <div class="mode-block"><h4>Mẹo</h4><ul>
+            <li>Dùng Mini Remote để đổi góc từ xa (2 lần nhấn: đổi Fixed/Selfie; 3 lần: xoay 360°)</li>
+            <li>Không hỗ trợ Gesture Control ở chế độ này</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-clock"/></svg></span><h3>Timelapse</h3></div>
+          <p class="mode-desc">Chụp dồn khung hình theo khoảng cách đều đặn thành video tua nhanh — lý tưởng cho cảnh tĩnh.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Resolution · Frame Rate · <b>Interval</b></li>
+            <li>Filters, EV, WB, Jitter Blur Reduction, Balanced Exposure</li>
+          </ul></div>
+          <div class="mode-block"><h4>Gợi ý</h4><ul>
+            <li>Hoàng hôn/bình minh: interval 2–5s · Mây trôi: 5–10s</li>
+            <li>Bắt buộc cố định máy (tripod/gậy gập), tắt Balanced Exposure nếu muốn giữ đúng tông sáng tự nhiên</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-speed"/></svg></span><h3>TimeShift</h3><span class="badge badge-blue">Hyperlapse</span></div>
+          <p class="mode-desc">Hyperlapse khi đang di chuyển: tua nhanh khung hình mà vẫn mượt nhờ FlowState — "đi bộ như bay".</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Resolution · Frame Rate · <b>Speed</b> (bội số tua nhanh)</li>
+            <li>Giữ máy cố định trên gậy/núi xe để đường đi ổn định</li>
+          </ul></div>
+          <div class="mode-block"><h4>Gợi ý</h4><ul>
+            <li>Đi bộ trong phố: speed 6×–15× · Lái xe: 4×–8×</li>
+            <li>Quay dài hơn 3–5 lần thời lượng clip bạn muốn</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-orbit"/></svg></span><h3>Bullet Time</h3></div>
+          <p class="mode-desc">Video slow-motion với góc quay 360° xoay quanh đầu bạn — "vòng quay đạn" kinh điển của dòng X-series.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Resolution · Frame Rate (chọn mức cao nhất khả dụng cho slow-mo)</li>
+            <li>Dùng dây đeo Bullet Time hoặc gậy ngắn cầm trên đầu</li>
+          </ul></div>
+          <div class="mode-block"><h4>Thao tác</h4><ul>
+            <li>Giữ máy cao hơn đầu, xoay đều quanh trục, đứng cách tường/phông nền xa</li>
+            <li>Quay ngoài trời nắng để được tốc độ màn trập đẹp</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-loop"/></svg></span><h3>Loop Recording</h3></div>
+          <p class="mode-desc">Ghi liên tục và chỉ giữ đoạn cuối cùng theo thời lượng cố định — tựa như "black box".</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Resolution · Frame Rate · <b>Loop Duration</b></li>
+            <li>Phù hợp khi không biết khoảnh khắc hay xảy ra lúc nào</li>
+          </ul></div>
+          <div class="mode-block"><h4>Gợi ý</h4><ul>
+            <li>Loop 3–5 phút cho sự kiện, đi săn khoảnh khắc</li>
+            <li>Dùng thẻ V30 tốc độ cao, không tháo thẻ khi đèn đang nhấp nháy</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-road"/></svg></span><h3>Road Mode</h3><span class="badge badge-gold">Camera hành trình</span></div>
+          <p class="mode-desc">Chế độ hành trình chuyên dụng: loop trong khoảng dung lượng, tự ghi đè bản ghi cũ nhất khi đầy.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li><b>Loop Space</b> · Power-off Charging · Time Watermark</li>
+            <li>Resolution · Frame Rate</li>
+          </ul></div>
+          <div class="mode-block"><h4>Tính năng đi kèm</h4><ul>
+            <li><b>Plate Blur</b>: tự che biển số xe bảo vệ quyền riêng tư</li>
+            <li><b>Immersive Shake</b>: giữ rung lắc tự nhiên tạo cảm giác tốc độ</li>
+            <li>Sạc ngay cả khi đã tắt máy (Power-off Charging)</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-star"/></svg></span><h3>Starlapse</h3></div>
+          <p class="mode-desc">Chụp liên tiếp nhiều ảnh trong đêm và tự ghép thành vệt sao băng/chuyển động sao ấn tượng.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Type · Resolution · Duration · Timer</li>
+            <li>Manual: Shutter, ISO, WB — gợi ý phơi sáng 15–30s/ảnh</li>
+          </ul></div>
+          <div class="mode-block"><h4>Điều kiện</h4><ul>
+            <li>Trời quang, ít ô nhiễm ánh sáng; tripod chắc chắn</li>
+            <li>Sạc dự phòng nếu Duration dài (nhiều giờ)</li>
+          </ul></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Single lens -->
+    <div class="tab-panel" id="tab-1lens" data-group="modes">
+      <div class="grid-3">
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-video"/></svg></span><h3>Video 1 ống kính</h3><span class="badge badge-lime">4K60 · 170°</span></div>
+          <p class="mode-desc">POV siêu rộng 170° từ một ống kính — không cần reframe, không mất chất lượng khi dựng. File MP4 dùng ngay.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>4K 16:9 @60/50/48/30/25/24 · 9:16 @30/25/24</li>
+            <li>2.7K @60/50/48/30/25/24 · 1080p @60/50/48/30/25/24</li>
+          </ul></div>
+          <div class="mode-block"><h4>Khi nào dùng</h4><ul>
+            <li>Gắn ngực/mũ bảo hiểm/ghi-đông: POV thể thao</li>
+            <li>Ưu tiên ánh sáng tốt để hình trong trẻo nhất</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-frame"/></svg></span><h3>FreeFrame Video</h3><span class="badge badge-teal">Đổi tỷ lệ sau</span></div>
+          <p class="mode-desc">Quay khung vuông với FlowState + Horizon Lock, sau đó chọn tỷ lệ khung hình (16:9, 9:16, 1:1...) và FOV trong lúc dựng.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>4K 3840×3840 @30/25/24</li>
+            <li>2.7K 2720×2720 @60/50/48/30/25/24</li>
+            <li>1080p 1920×1920 @60/50/48/30/25/24</li>
+          </ul></div>
+          <div class="mode-block"><h4>Khi nào dùng</h4><ul>
+            <li>Chưa biết đăng dọc hay ngang → quay FreeFrame, quyết định sau</li>
+            <li>Bật Horizon Lock để chân trời luôn thẳng</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-user"/></svg></span><h3>Me Mode</h3><span class="badge badge-gold">Gậy "vô hình"</span></div>
+          <p class="mode-desc">Tự khung hình bạn vào giữa video rộng, gậy selfie biến mất hoàn toàn — như có cameraman riêng.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>4K 16:9 @30/25/24 · 2.7K @60/50/48/30/25/24</li>
+            <li>1080p @120fps → slow-motion 4×, ghép sẵn trong máy</li>
+          </ul></div>
+          <div class="mode-block"><h4>Mẹo</h4><ul>
+            <li>Dùng Invisible Selfie Stick; nhấn nút đổi ống kính để quay người khác</li>
+            <li>Hợp cho vlog, selfie nhóm, phân tích kỹ thuật trượt tuyết</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-loop"/></svg></span><h3>Loop Recording (1 ống kính)</h3></div>
+          <p class="mode-desc">Giống Loop 360° nhưng dùng một ống kính — file nhẹ hơn, hợp ghi hành trình dài.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Ratio · Resolution · Frame Rate · Loop Duration</li>
+            <li>Auto: Filters, EV, WB, Metering, Jitter Blur Reduction</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-photo"/></svg></span><h3>Photo (1 ống kính)</h3></div>
+          <p class="mode-desc">Ảnh phẳng chụp nhanh từ một ống kính, đổi tỷ lệ 16:9 / 9:16 / 1:1 theo nhu cầu đăng bài.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Ratio · Resolution · Timer · Format</li>
+            <li>Metering: <b>Face Priority</b> (ưu tiên sáng mặt) hoặc <b>Matrix</b> (phơi sáng đều toàn khung)</li>
+          </ul></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Photo -->
+    <div class="tab-panel" id="tab-photo" data-group="modes">
+      <div class="grid-3">
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-photo"/></svg></span><h3>Photo 360°</h3><span class="badge badge-lime">29MP</span></div>
+          <p class="mode-desc">Ảnh toàn cảnh 29MP (7680×3840), lưu INSP (dựng app/Studio) hoặc DNG (RAW chỉnh tay chuyên sâu).</p>
+          <div class="mode-block"><h4>Gợi ý</h4><ul>
+            <li>Chụp "2-trong-1": vừa selfie vừa thấy toàn bộ phong cảnh phía sau</li>
+            <li>Dùng Timer 3s khi cầm gậy để không rung</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-hdr"/></svg></span><h3>HDR Photo</h3></div>
+          <p class="mode-desc">Ghép nhiều mức phơi sáng giữ trọn chi tiết vùng sáng &amp; tối — sốc sáng, cửa sổ, hoàng hôn.</p>
+          <div class="mode-block"><h4>Bật</h4><ul>
+            <li>360 → Photo → biểu tượng Shooting Specification → HDR Photo</li>
+            <li>Giữ máy ổn định, tránh chủ thể di chuyển nhanh</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-user"/></svg></span><h3>Portrait Mode</h3></div>
+          <p class="mode-desc">Nhận diện khuôn mặt, làm sáng da, làm mịn kết cấu mà vẫn giữ chi tiết — selfie &amp; talking-head hoàn hảo.</p>
+          <div class="mode-block"><h4>Lưu ý</h4><ul>
+            <li>Dùng được cho cả video và ảnh</li>
+            <li>Khi AdaptiveTone bật, chỉ chỉnh được Portrait Mode, EV, WB, Jitter Blur Reduction</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-burst"/></svg></span><h3>Burst</h3></div>
+          <p class="mode-desc">Chụp liên hoàn nhiều ảnh trong tích tắc — bắt khoảnh khắc hành động, nhảy, tung người.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Timer · Format · Resolution · Burst number/duration</li>
+            <li>Chọn số lượng ảnh theo độ dài pha hành động</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-clock"/></svg></span><h3>Interval</h3></div>
+          <p class="mode-desc">Chụp ảnh tự động theo chu kỳ — dựng stop-motion, ghi lại tiến độ sự kiện, thi công, chuyển mây.</p>
+          <div class="mode-block"><h4>Thông số</h4><ul>
+            <li>Resolution · Duration · Interval · Format</li>
+            <li>Khác Timelapse: Interval cho ra <b>chuỗi ảnh rời</b> để bạn tự ghép</li>
+          </ul></div>
+        </article>
+
+        <article class="card mode-card">
+          <div class="mode-top"><span class="ico"><svg width="22" height="22"><use href="#i-star"/></svg></span><h3>Starlapse (ảnh)</h3></div>
+          <p class="mode-desc">Chụp nhiều ảnh đêm liên tiếp rồi tự ghép hiệu ứng vệt sao — Type, Resolution, Duration, Timer.</p>
+          <div class="mode-block"><h4>Đề xuất</h4><ul>
+            <li>Manual: Shutter 15–30s, ISO 800–1600, WB 3800–4500K</li>
+            <li>Trời quang, xa ánh đèn thành phố, tripod + pin dự phòng</li>
+          </ul></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Công nghệ hình ảnh ===== -->
+<section id="cong-nghe" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-wand"/></svg> Bước 3</span>
+      <h2>Công nghệ hình ảnh &amp; cách tinh chỉnh</h2>
+      <p>Hiểu đúng các công nghệ xử lý ảnh của X4 Air để biết nên bật/tắt gì cho từng tình huống — đây là ranh giới giữa footage "được" và footage "điện ảnh".</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-wand"/></svg></div>
+        <h3>AdaptiveTone</h3>
+        <p>Đọc dữ liệu sáng độc lập từ hai ống kính, tự cân bằng phơi sáng, độ sáng và màu sắc — trời xanh hơn, chuyển sáng tối mượt mà, hạn chế lệch tông giữa hai nửa khung hình.</p>
+        <div class="pill-row"><span class="badge badge-lime">Nên bật mặc định</span><span class="badge badge-blue">Video 360</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-hdr"/></svg></div>
+        <h3>Active HDR</h3>
+        <p>Mở rộng dải tương phản động cho video tới 8K30fps. Cảnh ngược sáng, chênh sáng mạnh sẽ giữ được cả bầu trời lẫn chi tiết vùng tối. Không hợp cảnh thiếu sáng hoặc quá nhanh.</p>
+        <div class="pill-row"><span class="badge badge-teal">Tối đa 30fps</span><span class="badge badge-blue">Mọi độ phân giải</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-orbit"/></svg></div>
+        <h3>FlowState + Khóa Horizon 360°</h3>
+        <p>Chống rung Emmy-award giữ thước phim siêu mượt; Khóa Horizon giữ chân trời luôn thẳng ngay cả khi bạn xoay tròn, nhào lộn. Chế độ <b>Immersive Shake</b> giữ lại rung lắc tự nhiên cho cảm giác tốc độ (đặc biệt hợp xe máy, downhill).</p>
+        <div class="pill-row"><span class="badge badge-lime">Bật FlowState khi xuất</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-moon"/></svg></div>
+        <h3>Thiếu sáng: Jitter Blur / Low Light Stabilization</h3>
+        <p>Ban đêm &amp; trong nhà: dùng <b>Auto Mode</b> kết hợp Low Light Stabilization (Jitter Blur Reduction) và Motion Blur Reduction để ảnh sáng, mượt. Nếu chỉnh tay: màn trập nhanh hơn 1/100s, ISO 100–800.</p>
+        <div class="pill-row"><span class="badge badge-gold">ISO ≤ 800 để ít noise</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-user"/></svg></div>
+        <h3>Portrait &amp; Metering</h3>
+        <p><b>Face Priority</b> ưu tiên phơi sáng khuôn mặt; <b>Matrix</b> phơi sáng đều toàn khung — chọn theo cảnh selfie hay phong cảnh. Portrait Mode làm sáng da, mịn da nhưng vẫn giữ chi tiết.</p>
+        <div class="pill-row"><span class="badge badge-blue">Ảnh + Video</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-lens"/></svg></div>
+        <h3>Ống kính &amp; đường ghép (stitch)</h3>
+        <p>Ống kính thay thế được, dùng tốt nhất khi <b>không</b> đeo lens guard. Nếu đeo Standard/Premium Lens Guard, máy tự nhận diện và chỉnh thuật toán ghép — nhưng lens guard không chống nước. Giữ chủ thể cách ~80cm, không đặt chủ thể ngay cạnh bên máy.</p>
+        <div class="pill-row"><span class="badge badge-gold">Lau khăn vi sợi</span></div>
+      </div>
+    </div>
+
+    <div class="mt-3 grid-2">
+      <div class="card">
+        <h3>🎨 Chọn Color Profile &amp; Sharpness</h3>
+        <div class="kv mt-1">
+          <div class="kv-row"><span class="k">Standard</span><span class="v">Màu tự nhiên, dùng cho phần lớn tình huống và đăng bài nhanh. <b>Mặc định nên dùng.</b></span></div>
+          <div class="kv-row"><span class="k">Vivid</span><span class="v">Rực rỡ, tương phản cao hơn — hợp phong cảnh, biển trời, mạng xã hội. Không cần bật Color Plus khi hậu kỳ nếu đã quay Vivid.</span></div>
+          <div class="kv-row"><span class="k">Flat</span><span class="v">Phẳng, nhiều dữ liệu vùng tối/sáng — dành cho dân color grading trong Studio/Premiere.</span></div>
+          <div class="kv-row"><span class="k">Sharpness</span><span class="v">Medium hoặc Low cho hình tự nhiên; High chỉ khi cần chi tiết sắt nét (kiến trúc, bất động sản).</span></div>
+          <div class="kv-row"><span class="k">Bitrate</span><span class="v">High: chất lượng tối đa để reframe; Standard: tiết kiệm dung lượng thẻ.</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="callout">
+          <span class="ico"><svg width="20" height="20"><use href="#i-check"/></svg></span>
+          <div>
+            <h3>4 quy tắc chống lộ đường ghép</h3>
+            <p>1️⃣ Không đặt chủ thể quan trọng ngay cạnh bên máy (đường stitch nằm ở hai bên). 2️⃣ Giữ khoảng cách ≥ 80cm với camera. 3️⃣ Không xoay tròn máy trong khi quay. 4️⃣ Khi reframe, chọn góc mà đường ghép bị khuất sau chủ thể.</p>
+          </div>
+        </div>
+        <div class="callout warn mt-2">
+          <span class="ico"><svg width="20" height="20"><use href="#i-hdr"/></svg></span>
+          <div>
+            <h3>Quy tắc ánh sáng "cạnh máy, không phải ống kính"</h3>
+            <p>Khi có nguồn sáng mạnh (nắng gắt, đèn sân khấu), hãy để <b>mặt bên</b> của camera hướng về nguồn sáng thay vì một trong hai ống kính — hiện tượng lóe sáng và lệch phơi sáng giữa hai ống kính sẽ giảm rõ rệt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bối cảnh (interactive) ===== -->
+<section id="boi-canh">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-gear"/></svg> Bước 4 · Trọng tâm</span>
+      <h2>Cài đặt sẵn theo từng kiểu quay chụp</h2>
+      <p>Chọn bối cảnh của bạn ở cột bên trái để xem bộ cài đặt đề xuất: chế độ, độ phân giải, màu sắc, phơi sáng, âm thanh và phụ kiện. Đây là "công thức" tổng hợp từ hướng dẫn chính thức của Insta360.</p>
+    </div>
+    <div class="scenario-wrap">
+      <div class="scenario-list" id="scenarioList" role="tablist" aria-label="Chọn bối cảnh quay"></div>
+      <div class="sc-panel" id="scenarioPanel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Thông số nhanh ===== -->
+<section id="thong-so" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-gear"/></svg> Bước 5</span>
+      <h2>Bảng thông số &amp; phơi sáng tham chiếu nhanh</h2>
+      <p>Bookmark lại hai bảng này khi ra hiện trường: bảng trên để chọn đúng độ phân giải/FPS, bảng dưới để chỉnh EV, ISO, màn trập và cân bằng trắng.</p>
+    </div>
+
+    <h3 class="mt-1">📐 Độ phân giải &amp; tốc độ khung hình</h3>
+    <div class="table-wrap mt-2">
+      <table>
+        <thead><tr><th>Chế độ</th><th>Độ phân giải</th><th>Tốc độ khung hình</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><td><b>Video 360°</b></td><td>8K — 7680×3840</td><td>30 / 25 / 24 fps</td><td>Chất lượng cao nhất, reframe thoải mái</td></tr>
+          <tr><td>Video 360°</td><td>6K — 6016×3008</td><td>50 / 48 / 30 / 25 / 24 fps</td><td>Cân bằng chất lượng &amp; thời lượng pin (~105 phút ở 6K24)</td></tr>
+          <tr><td>Video 360°</td><td>4K — 3840×1920</td><td>50 / 48 / 30 / 25 / 24 fps</td><td>Nhẹ, hợp ghi dài</td></tr>
+          <tr><td><b>InstaFrame 2.0</b></td><td>Phẳng tới 1080p + 360° tới 6K</td><td>30 / 25 / 24 fps</td><td>Hai video cùng lúc</td></tr>
+          <tr><td><b>Video 1 ống kính</b></td><td>4K 16:9 — 3840×2160</td><td>60 / 50 / 48 / 30 / 25 / 24 fps</td><td>POV siêu rộng 170°, file MP4</td></tr>
+          <tr><td>Video 1 ống kính</td><td>4K 9:16 (dọc)</td><td>30 / 25 / 24 fps</td><td>Đăng TikTok/Reels không cần crop</td></tr>
+          <tr><td>Video 1 ống kính</td><td>2.7K — 2720×1536</td><td>60 / 50 / 48 / 30 / 25 / 24 fps</td><td></td></tr>
+          <tr><td>Video 1 ống kính</td><td>1080p — 1920×1080</td><td>60 / 50 / 48 / 30 / 25 / 24 fps</td><td></td></tr>
+          <tr><td><b>FreeFrame</b></td><td>4K — 3840×3840 (vuông)</td><td>30 / 25 / 24 fps</td><td>Đổi tỷ lệ khung hình khi hậu kỳ</td></tr>
+          <tr><td>FreeFrame</td><td>2.7K — 2720×2720</td><td>60 / 50 / 48 / 30 / 25 / 24 fps</td><td></td></tr>
+          <tr><td>FreeFrame</td><td>1080p — 1920×1920</td><td>60 / 50 / 48 / 30 / 25 / 24 fps</td><td></td></tr>
+          <tr><td><b>Me Mode</b></td><td>4K 16:9 / 2.7K</td><td>4K: 30/25/24 · 2.7K: 60/50/48/30/25/24</td><td>Gậy tự "biến mất"</td></tr>
+          <tr><td>Me Mode</td><td>1080p</td><td>120 fps</td><td>Slow-motion 4×, ghép sẵn trong máy</td></tr>
+          <tr><td><b>Ảnh 360°</b></td><td>~29MP — 7680×3840</td><td>INSP / DNG (RAW)</td><td>Định dạng video 360: INSV · Mã hoá H.264/H.265</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Nguồn: trang thông số chính thức insta360.com/specs/x4-air và User Manual X4 Air.</p>
+
+    <h3 class="mt-3">🎚️ Bảng phơi sáng &amp; cân bằng trắng gợi ý</h3>
+    <div class="table-wrap mt-2">
+      <table>
+        <thead><tr><th>Bối cảnh</th><th>EV</th><th>ISO</th><th>Màn trập</th><th>White Balance</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+          <tr><td><b>Nắng gắt / bãi biển</b></td><td>-0.3 → -0.7</td><td>Auto (≤400)</td><td>Auto (nhanh)</td><td>Auto hoặc 5500K</td><td>Tránh cháy sáng cát, mặt nước</td></tr>
+          <tr><td><b>Trời nhiều mây</b></td><td>0</td><td>Auto</td><td>Auto</td><td>Auto</td><td>AdaptiveTone ON giữ màu đồng đều</td></tr>
+          <tr><td><b>Hoàng hôn / bình minh</b></td><td>-0.3</td><td>100–400</td><td>1/100 – 1/250</td><td>5500–6500K</td><td>Thêm Active HDR nếu chênh sáng mạnh</td></tr>
+          <tr><td><b>Ngược sáng</b></td><td>0</td><td>Auto</td><td>Auto</td><td>Auto</td><td>Bật Active HDR; để cạnh máy hướng sáng</td></tr>
+          <tr><td><b>Phố đêm</b></td><td>0 → +0.3</td><td>800–1600</td><td>1/50 – 1/100</td><td>Auto</td><td>Bật Low Light Stabilization; ISO ≤800 nếu muốn sạch noise</td></tr>
+          <tr><td><b>Trong nhà đèn vàng</b></td><td>0</td><td>400–800</td><td>1/50 – 1/100</td><td>3200–4000K</td><td>Cân bằng trắng thủ công là chìa khoá</td></tr>
+          <tr><td><b>Dưới nước</b></td><td>0</td><td>400–800</td><td>1/100 – 1/250</td><td>Auto</td><td>Bật Dive Case Mode; AquaVision 3.0 khi hậu kỳ</td></tr>
+          <tr><td><b>Starlapse / đêm trời</b></td><td>0</td><td>800–1600</td><td>15–30 giây</td><td>3800–4500K</td><td>Tripod bắt buộc, Manual Mode</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Nguyên tắc chung từ Insta360: khi thiếu sáng, giữ màn trập nhanh hơn 1/100s và ISO trong khoảng 100–800 để cân bằng giữa độ sáng và độ sạch của hình.</p>
+  </div>
+</section>
+
+<!-- ===== Âm thanh, pin ===== -->
+<section id="am-thanh">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-mic"/></svg> Bước 6</span>
+      <h2>Âm thanh, pin, thẻ nhớ &amp; độ bền</h2>
+      <p>Âm thanh quyết định 50% cảm xúc của video — và pin/ thẻ nhớ quyết định bạn có bỏ lỡ khoảnh khắc hay không.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-wave"/></svg></div>
+        <h3>Auto Wind Reduction</h3>
+        <p>Tự nhận diện và giảm tiếng gió ở mức phù hợp — chế độ mặc định cho đa số tình huống. Khi chạy tốc độ cao, chuyển sang mức <b>Strong</b>.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-speed"/></svg></div>
+        <h3>Active Wind Reduction</h3>
+        <p>Giảm ồn gió chủ động, mạnh hơn — dành cho xe máy, xe đạp, thuyền, những nơi gió thổi trực tiếp vào micro.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-mic"/></svg></div>
+        <h3>Stereo &amp; Direction Focus</h3>
+        <p><b>Stereo</b>: giữ âm thanh môi trường sống động (nhạc, đám đông). <b>Direction Focus</b>: tập trung vào hướng ống kính — hợp phỏng vấn, dẫn chuyện.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-user"/></svg></div>
+        <h3>Voice Enhancement &amp; Mic ngoài</h3>
+        <p>Bật <b>Voice Enhancement</b> khi vlog để giọng nói nổi bật trên nền ồn. Tương thích tai nghe Bluetooth <b>SENA, Cardo</b>... hoặc micro không dây <b>Insta360 Mic Air</b> (tới 300m). Định dạng: 48kHz/16bit AAC.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <h3>🔋 Pin &amp; sạc</h3>
+        <div class="kv mt-1">
+          <div class="kv-row"><span class="k">Dung lượng</span><span class="v">2010mAh</span></div>
+          <div class="kv-row"><span class="k">8K30 360°</span><span class="v">~88 phút liên tục (lab 25°C)</span></div>
+          <div class="kv-row"><span class="k">6K24 360°</span><span class="v">~105 phút liên tục</span></div>
+          <div class="kv-row"><span class="k">Sạc nhanh</span><span class="v">0–80% trong ~36 phút · 100% trong ~57 phút (củ 9V)</span></div>
+          <div class="kv-row"><span class="k">Mẹo</span><span class="v">Quay 8K gây nóng là <b>bình thường</b>: quay nơi thoáng, chia clip ngắn, giảm độ phân giải khi cần, hạn chế sạc vừa quay</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>💾 Thẻ nhớ &amp; độ bền</h3>
+        <div class="kv mt-1">
+          <div class="kv-row"><span class="k">Thẻ nhớ</span><span class="v">microSD <b>UHS-I V30</b>, exFAT, tối đa 1TB — hàng chính hãng</span></div>
+          <div class="kv-row"><span class="k">Chống nước</span><span class="v"><b>15m</b> ngay khi rời hộp · tới <b>60m</b> với Invisible Dive Case</span></div>
+          <div class="kv-row"><span class="k">Nhiệt độ</span><span class="v">-20°C → 40°C (tuyết, băng giá thoải mái)</span></div>
+          <div class="kv-row"><span class="k">Kết nối</span><span class="v">Wi-Fi 802.11ac · BLE 5.2 · USB-C 3.0</span></div>
+          <div class="kv-row"><span class="k">Lưu ý nước</span><span class="v">Đóng kín nắp pin &amp; USB (vạch cam bị che kín) · phơi khô tự nhiên, mic hồi phục sau ~24h · tháo lens guard trước khi xuống nước</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Hậu kỳ ===== -->
+<section id="hau-ky" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-export"/></svg> Bước 7</span>
+      <h2>Hậu kỳ &amp; cài đặt xuất file</h2>
+      <p>Triết lý của 360°: <b>quay trước, khung hình sau</b>. Giữ file gốc ở độ phân giải/bitrate cao nhất tới bước xuất cuối cùng.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-wand"/></svg></div>
+        <h3>Insta360 App (điện thoại)</h3>
+        <ul class="text-muted" style="font-size:.9rem">
+          <li><b>Auto Edit</b>: AI chọn highlight, dựng clip trong tích tắc</li>
+          <li><b>Keyframes</b>: thêm mốc góc nhìn, chuyển cảnh mượt (biểu tượng viên kim cương)</li>
+          <li><b>Record</b>: lắc/ vuốt điện thoại để "diễn" góc quay như đạo diễn</li>
+          <li><b>Editor &amp; Shot Lab</b>: Frame Cut, Deep Track, AI Warp, Sky Swap, Fly Lapse...</li>
+          <li><b>Preset Perspectives</b>: Forward View (POV), Selfie View (tự bám), AI Frame (AI chọn)</li>
+          <li>Tải footage về app chạy nền song song thao tác khác</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-export"/></svg></div>
+        <h3>Insta360 Studio (máy tính)</h3>
+        <ul class="text-muted" style="font-size:.9rem">
+          <li>Bật <b>FlowState Stabilization</b> cho hầu hết tình huống</li>
+          <li><b>AI Stitching</b> cho chất lượng ghép tốt nhất</li>
+          <li>Thiếu sáng: tick <b>Remove Grain</b> · Lệch tông 2 ống kính: <b>Chromatic Calibration</b></li>
+          <li>Dưới nước: bật <b>AquaVision 3.0</b> khử ánh xanh, chuẩn màu</li>
+          <li>Không cần Color Plus nếu đã quay Vivid</li>
+          <li>Chạm <b>Dewarp</b> để bỏ hiệu ứng mắt cá khi cần góc nhìn tự nhiên</li>
+          <li>Xuất ProRes 4K (video phẳng: ProRes 422 LT · video 360: giữ nguyên độ phân giải gốc)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-frame"/></svg></div>
+        <h3>Insta360 Reframe &amp; Insta360+</h3>
+        <ul class="text-muted" style="font-size:.9rem">
+          <li><b>Reframe plug-in (Premiere Pro)</b>: import thẳng .insv, không cần stitch trước, không mất chất qua nhiều lần export</li>
+          <li><b>Insta360+</b>: lưu trữ &amp; biên tập cloud (AWS), tự backup, chia sẻ 360°</li>
+          <li><b>Motion ND</b>: thêm motion blur điện ảnh khi dựng (không cần kính ND vật lý)</li>
+          <li><b>Stats Dashboard</b>: overlay tốc độ/độ cao/khoảng cách từ Garmin, Apple Watch</li>
+          <li>Xem footage 360 trên Apple Vision Pro, đăng YouTube/TikTok dạng 360</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="mt-3">📤 Cài đặt xuất cho mạng xã hội</h3>
+    <div class="table-wrap mt-2">
+      <table>
+        <thead><tr><th>Nền tảng</th><th>Độ phân giải</th><th>Bitrate</th><th>Codec</th><th>Định dạng</th></tr></thead>
+        <tbody>
+          <tr><td><b>Instagram</b> (Reels/post)</td><td>1080×1350</td><td>13–15 Mbps</td><td>H.264</td><td>mp4</td></tr>
+          <tr><td><b>TikTok</b></td><td>1080×1920 (dọc)</td><td>13–15 Mbps</td><td>H.264</td><td>mp4</td></tr>
+          <tr><td><b>YouTube</b></td><td>4K</td><td>65–80 Mbps</td><td>H.264 hoặc H.265</td><td>mp4</td></tr>
+          <tr><td><b>Facebook</b></td><td>4K</td><td>65–80 Mbps</td><td>H.264</td><td>mp4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Video phẳng: xuất 4K + ProRes 422 LT để cân bằng chất lượng và dung lượng. Video 360°: xuất đúng độ phân giải gốc, ProRes 422 LT để giữ trọn chi tiết và màu.</p>
+  </div>
+</section>
+
+<!-- ===== Mẹo chuyên nghiệp ===== -->
+<section id="meo">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-flash"/></svg> Bonus</span>
+      <h2>Mẹo chuyên nghiệp &amp; điều khiển rảnh tay</h2>
+      <p>Những "vũ khí bí mật" giúp bạn không bỏ lỡ khoảnh khắc — kể cả khi đang đội găng tay hay ngồi sau tay lái.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-cam"/></svg></div>
+        <h3>Gesture Control (AI)</h3>
+        <p>Điều khiển bằng cử chỉ nhận diện từ mọi góc: <b>giơ lòng bàn tay</b> = bắt đầu/dừng ghi, <b>ra dấu chữ V</b> = chụp ảnh. Hoạt động tốt cả khi đeo găng tay, đội mũ bảo hiểm.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-loop"/></svg></div>
+        <h3>Twist to Shoot</h3>
+        <p>Xoay gậy selfie qua lại 2 lần để bắt đầu/dừng quay hoặc chụp — cực kỳ tiện khi mặc đồ trượt tuyết dày cộm, không với tới nút.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-clock"/></svg></div>
+        <h3>Pre-Recording</h3>
+        <p>Bật Pre-Recording để giữ lại một đoạn <b>trước</b> thời điểm bấm nút (tới 8K) — không còn cảnh "giơ máy thì khoảnh khắc đã trôi qua".</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-road"/></svg></div>
+        <h3>Plate Blur &amp; Time Watermark</h3>
+        <p>Road Mode tự che biển số xe (Plate Blur) và đóng dấu thời gian (Time Watermark) — chuẩn bị sẵn bằng chứng hành trình, tôn trọng quyền riêng tư người khác.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-plane"/></svg></div>
+        <h3>Gậy selfie "vô hình"</h3>
+        <p>Gậy dài (tới 3m bản Extended) biến mất hoàn toàn trong footage 360° — cho góc nhìn người thứ ba như flycam mà không cần bay drone. Bản gập 2-trong-1 kiêm tripod luôn sẵn sàng.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22"><use href="#i-gear"/></svg></div>
+        <h3>QuickCapture &amp; Preset</h3>
+        <p>QuickCapture: bấm nút Shutter khi máy tắt để quay ngay lập tức. Preset: lưu sẵn hàng loạt thông số theo bối cảnh và chuyển đổi chỉ bằng một cú vuốt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker"><svg class="icon-inline"><use href="#i-q"/></svg> Giải đáp</span>
+      <h2>Câu hỏi thường gặp</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Làm sao để đường ghép (stitch line) ít lộ nhất?<span class="chev">▾</span></summary>
+        <div class="faq-body">Giữ chủ thể quan trọng cách camera ≥ 80cm, không đặt chủ thể ngay cạnh bên máy (nơi có đường ghép), không xoay tròn máy trong khi quay, và khi reframe hãy chọn góc mà đường ghép bị che khuất. Luôn dùng AI Stitching khi xuất ở Studio.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Camera nóng lên khi quay 8K — có sao không?<span class="chev">▾</span></summary>
+        <div class="faq-body">Hoàn toàn bình thường: 8K đòi hỏi hiệu năng lớn. Hãy quay ở nơi thoáng khí, chia clip ngắn hơn, giảm xuống 6K/4K khi không cần 8K, và tránh sạc pin trong lúc quay liên tục.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Có nên dùng Lens Guard không?<span class="chev">▾</span></summary>
+        <div class="faq-body">Để chất lượng ảnh tốt nhất, Insta360 khuyên dùng máy trần vì ống kính vốn rất bền và thay thế được. Khi tham gia hoạt động mạo hiểm, có thể lắp Standard/Premium Lens Guard — máy tự nhận diện và chỉnh thuật toán ghép. Lưu ý: lens guard không chống nước, phải tháo trước khi xuống nước.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Nên chọn màu Standard, Vivid hay Flat?<span class="chev">▾</span></summary>
+        <div class="faq-body">Standard cho hầu hết tình huống và đăng nhanh. Vivid khi muốn màu rực rỡ (biển, trời, phong cảnh) — khi đó không cần Color Plus ở bước hậu kỳ. Flat nếu bạn muốn color grading chuyên sâu trong Studio/Premiere.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Hai nửa khung hình bị lệch màu/ lệch sáng — xử lý thế nào?<span class="chev">▾</span></summary>
+        <div class="faq-body">Bật AdaptiveTone để tự cân bằng phơi sáng giữa hai ống kính, giữ Auto Exposure, và bố cục để mặt bên của camera hướng về nguồn sáng thay vì một ống kính. Nếu hậu kỳ thấy lệch nhẹ, dùng Chromatic Calibration trong Studio.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Quay dưới nước cần chuẩn bị gì?<span class="chev">▾</span></summary>
+        <div class="faq-body">Máy chống nước tới 15m ngay khi rời hộp; khi lặn sâu (tới 60m) cần Invisible Dive Case và bật Dive Case Mode (vuốt xuống từ màn hình). Đảm bảo nắp pin/USB đóng kín (vạch cam không lộ ra ngoài), giữ dive case thẳng hàng với gậy selfie, và bật AquaVision 3.0 khi hậu kỳ để khử ánh xanh. Sau khi xuống nước, phơi khô tự nhiên — mic sẽ hoạt động bình thường trở lại sau khoảng 24 giờ.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Nên chọn thẻ nhớ nào cho X4 Air?<span class="chev">▾</span></summary>
+        <div class="faq-body">microSD UHS-I tốc độ V30 trở lên, định dạng exFAT, dung lượng tối đa 1TB, của các thương hiệu chính hãng (SanDisk, Lexar, Samsung...). Video 8K ghi bitrate tới 180Mbps nên thẻ kém chất lượng sẽ gây gián đoạn file.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Quay thiếu sáng sao cho ít noise?<span class="chev">▾</span></summary>
+        <div class="faq-body">Dùng Auto Mode kèm Low Light Stabilization/Motion Blur Reduction. Nếu chỉnh tay: giữ màn trập nhanh hơn 1/100s và ISO trong 100–800. Khi xuất, tick Remove Grain trong Studio. Tránh để nguồn sáng mạnh chiếu thẳng vào một ống kính.</div>
+      </details>
+      <details class="faq">
+        <summary><span class="q-ico">Q</span> Chỉnh sửa và xuất ở đâu cho chất lượng tốt nhất?<span class="chev">▾</span></summary>
+        <div class="faq-body">Nhanh: Insta360 App (Auto Edit, Keyframes, Shot Lab). Chất lượng cao nhất: Insta360 Studio trên máy tính với FlowState + AI Stitching, xuất ProRes 4K. Dựng chuyên nghiệp: plug-in Insta360 Reframe cho Adobe Premiere Pro (import thẳng .insv không cần stitch trước).</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Về cẩm nang này</h4>
+        <p>Trang hướng dẫn phi chính thức, tổng hợp và biên soạn bằng tiếng Việt từ tài liệu chính thức của Insta360 dành cho người dùng X4 Air. Insta360® là thương hiệu của Arashi Vision Inc.</p>
+        <div class="pill-row">
+          <span class="chip"><svg class="icon-inline"><use href="#i-shield"/></svg> Dữ liệu cập nhật 12/2026</span>
+        </div>
+      </div>
+      <div>
+        <h4>Nguồn tham khảo</h4>
+        <ul>
+          <li><a href="https://www.insta360.com/product/insta360-x4-air" target="_blank" rel="noopener">Trang sản phẩm Insta360 X4 Air</a></li>
+          <li><a href="https://www.insta360.com/specs/x4-air" target="_blank" rel="noopener">Bảng thông số kỹ thuật (Specs)</a></li>
+          <li><a href="https://www.insta360.com/blog/tips/insta360-x4-air-pro-tips-best-settings.html" target="_blank" rel="noopener">Blog: Tips &amp; Best Settings</a></li>
+          <li><a href="https://www.insta360.com/download/insta360-x4-air" target="_blank" rel="noopener">Tải firmware &amp; phần mềm</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Điều hướng nhanh</h4>
+        <ul>
+          <li><a href="#bat-dau">Bắt đầu nhanh</a></li>
+          <li><a href="#che-do">Các chế độ quay</a></li>
+          <li><a href="#boi-canh">Cài đặt theo kiểu quay</a></li>
+          <li><a href="#thong-so">Bảng thông số</a></li>
+          <li><a href="#hau-ky">Hậu kỳ &amp; xuất file</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 — Cẩm nang Insta360 X4 Air. Nội dung chỉ mang tính tham khảo; thông số có thể thay đổi theo phiên bản firmware.</div>
+  </div>
+</footer>
+
+<script>
+/* ============ Tabs ============ */
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var group = btn.dataset.group;
+    document.querySelectorAll('.tab-btn[data-group="'+group+'"]').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel[data-group="'+group+'"]').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = document.getElementById(btn.dataset.tab);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+/* ============ Scenario data ============ */
+var scenarios = [
+  {
+    id: 'travel', label: 'Du lịch & Vlog', icon: 'i-plane',
+    tagline: 'Nhẹ nhàng, linh hoạt, sẵn sàng ghi lại mọi khoảnh khắc bất ngờ trên đường.',
+    rows: [
+      ['Chế độ', 'InstaFrame 2.0 (có video dùng ngay) hoặc Video 360° <b>8K30</b> để reframe sau'],
+      ['Độ phân giải / FPS', '8K30 ban ngày · 6K30 hoặc 4K50 khi đi cả ngày, cần tiết kiệm pin và thẻ'],
+      ['Màu &amp; nét', 'Color: <b>Standard</b> · Sharpness Medium · Bitrate High · AdaptiveTone ON'],
+      ['Phơi sáng', 'Shutter/ISO Auto · EV 0 (nắng gắt: -0.3 → -0.7) · WB Auto'],
+      ['Âm thanh', 'Auto Wind Reduction · bật <b>Voice Enhancement</b> khi nói chuyện trước ống kính · Mic Air nếu quay phỏng vấn'],
+      ['Phụ kiện', 'Gậy gập 2-trong-1 (kiêm tripod) · gậy Extended 3m cho góc "flycam" · túi đeo chéo'],
+      ['Kỹ thuật', 'Dùng Preset Perspectives (Selfie/Forward/AI Frame) khi dựng · thử Timelapse/TimeShift cho hoàng hôn và phố đông']
+    ],
+    tips: [
+      'Để sẵn máy trong balo ở chế độ QuickCapture — bấm Shutter là quay ngay.',
+      'Quay các đoạn ngắn 20–40s ở nhiều góc, dựng lại sẽ linh hoạt hơn một đoạn dài.',
+      'Checklist 8K ban ngày, 6K khi trời chuyển tối để giữ chất lượng đồng đều.'
+    ]
+  },
+  {
+    id: 'motorbike', label: 'Xe máy & lái xe', icon: 'i-moto',
+    tagline: 'Camera hành trình + góc cinematic trên hai bánh: an toàn, rảnh tay, âm thanh rõ.',
+    rows: [
+      ['Chế độ', '<b>Road Mode</b> (hành trình) · InstaFrame Fixed View (góc trước/sau) · hoặc Video 360° 6K30 gắn đuôi xe'],
+      ['Độ phân giải / FPS', '6K30 cho 360° · 4K60 Single-Lens nếu muốn POV không cần dựng · Loop Space 64–128GB'],
+      ['Màu &amp; nét', 'Standard · Sharpness Medium · AdaptiveTone ON · bật <b>Immersive Shake</b> để giữ cảm giác tốc độ'],
+      ['Phơi sáng', 'Auto + Balanced Exposure · EV 0 · WB Auto (hầm/đèn đường: WB Auto tránh vàng vọt)'],
+      ['Âm thanh', '<b>Auto Wind Reduction - Strong</b> hoặc Active Wind Reduction · kết nối tai nghe Bluetooth SENA/Cardo để ghi tiếng nói rõ'],
+      ['Phụ kiện', 'U-Bolt Mount (gắn đuôi/ghi-đông) · Helmet Mount Kit · Chest Strap · nắp sạc USB chống thời tiết'],
+      ['Bảo mật &amp; tiện ích', 'Bật <b>Plate Blur</b> (che biển số) · <b>Time Watermark</b> · Power-off Charging · Gesture Control khi dừng đèn đỏ']
+    ],
+    tips: [
+      'Bấm ghi <b>trước khi</b> nổ máy — Pre-Recording sẽ cứu bạn nếu quên.',
+      'Gắn camera cao ngang tầm mắt, tránh để cần phanh/gương chiếu hậu trong vùng stitch.',
+      'Với InstaFrame Fixed View: dùng Mini Remote 2 lần nhấn để đổi nhanh góc trước/sau mà không dừng xe.'
+    ]
+  },
+  {
+    id: 'bike', label: 'Xe đạp & đạp địa hình', icon: 'i-bike',
+    tagline: 'Siêu nhẹ 165g — không ảnh hưởng hiệu suất đạp, vẫn có footage điện ảnh.',
+    rows: [
+      ['Chế độ', 'Single-Lens 4K60 (POV mũ bảo hiểm) · Video 360° 6K30 (góc người thứ ba) · Me Mode + Action Selfie Stick'],
+      ['Độ phân giải / FPS', '4K60 POV · 6K30 360° · 1080p120 Me Mode nếu muốn slow-mo kỹ thuật nhảy'],
+      ['Màu &amp; nét', 'Standard · Sharpness Medium · thêm <b>Motion ND</b> khi hậu kỳ để có motion blur điện ảnh'],
+      ['Phơi sáng', 'Auto · EV 0 · rừng rậm: EV +0.3 · WB Auto'],
+      ['Âm thanh', 'Active Wind Reduction · Voice Enhancement khi dẫn chuyện giữa chặng'],
+      ['Phụ kiện', 'Bike Headset Cap Mount · POV Chest Mount · Third-Person Handlebar Mount · Ring Remote (rảnh tay) · GPS Preview Remote (xem trước + overlay)'],
+      ['Dữ liệu', 'Bật <b>Stats Dashboard</b>: overlay tốc độ, quãng đường, độ cao từ Garmin/Apple Watch']
+    ],
+    tips: [
+      'Gắn gần thân người (chest mount) để giảm rung hơn gắn trên ghi-đông.',
+      'Đường mòn rung lắc mạnh: dùng 4K60 hoặc 6K50 để chuyển động mượt hơn.',
+      'Quay 2–3 lần mỗi đoạn trail: toàn cảnh, POV và một pha slow-mo — dựng clip sẽ giàu nhịp.'
+    ]
+  },
+  {
+    id: 'snow', label: 'Trượt tuyết & mùa đông', icon: 'i-snow',
+    tagline: 'Chịu lạnh tới -20°C, chống nước tuyết — bạn chỉ cần lo cú trượt đẹp.',
+    rows: [
+      ['Chế độ', 'Me Mode + Action Invisible Selfie Stick (phân tích kỹ thuật) · Video 360° 6K30 góc người thứ ba · InstaFrame Selfie View'],
+      ['Độ phân giải / FPS', '6K30 hoặc 4K50 360° · 2.7K60 Me Mode · 1080p120 cho slow-mo pha bốc đầu'],
+      ['Màu &amp; nét', 'Standard (tuyết trắng dễ cháy sáng) · EV -0.3 → -0.7 · Sharpness Medium'],
+      ['Phơi sáng', 'Nắng trên tuyết: EV âm, ISO Auto ≤400 · trời mây: EV 0 · WB Auto hoặc 6000K'],
+      ['Âm thanh', 'Auto Wind Reduction - Strong (gió trên đỉnh) · Twist to Shoot để thao tác với găng dày'],
+      ['Phụ kiện', 'Action Invisible Selfie Stick · Ski Pole Mount · pin dự phòng giữ ấm trong áo khoác'],
+      ['Thao tác rảnh tay', '<b>Twist to Shoot</b>: xoay gậy 2 lần để bắt đầu/dừng · Gesture Control với găng tay + mũ bảo hiểm']
+    ],
+    tips: [
+      'Giữ pin ấm trong túi áo — nhiệt độ thấp rút ngắn thời lượng pin thấy rõ.',
+      'Vào nhà nghỉ: để camera trong túi kín trước khi mở để tránh ngưng tụ hơi nước trên ống kính.',
+      'Me Mode + gậy action là combo "tự sướng" hoàn hảo khi bay trên không.'
+    ]
+  },
+  {
+    id: 'hike', label: 'Đi bộ, leo núi & phong cảnh', icon: 'i-mountain',
+    tagline: 'Thiên nhiên chuyển động chậm — nơi Timelapse và những cú pan dài lên ngôi.',
+    rows: [
+      ['Chế độ', 'Video 360° 8K30 (phong cảnh) · Timelapse (mây trôi, hoàng hôn) · TimeShift (đoạn di chuyển)'],
+      ['Độ phân giải / FPS', '8K30 ban ngày · Timelapse 8K với interval 2–5s (hoàng hôn) hoặc 5–10s (mây trôi)'],
+      ['Màu &amp; nét', 'Vivid cho trời xanh rực hoặc Standard cho tự nhiên · Sharpness Low/Medium · Bitrate High'],
+      ['Phơi sáng', 'EV -0.3 khi trời nắng · Active HDR khi chênh sáng thung lũng–bầu trời · WB Auto'],
+      ['Âm thanh', 'Stereo (giữ tiếng suối, gió, chim) · Direction Focus khi dẫn chuyện trên đường'],
+      ['Phụ kiện', 'Gậy gập 2-trong-1 làm tripod · kẹp balo / Magnetic Selfie Stick Holster để sẵn trên quai đeo'],
+      ['Kỹ thuật', 'Pan chậm + quét gậy rộng quanh điểm ngắm · Timelapse cố định trên tripod cho bình minh']
+    ],
+    tips: [
+      'Sạc đầy trước chặng dài; 6K24 cho ~105 phút — dài nhất trong các chế độ.',
+      'Tận dụng góc "flycam" bằng gậy 3m tại các điểm ngắm: không cần drone, không cần xin phép bay.',
+      'Đoạn xuống dốc dùng TimeShift speed 6×–10× sẽ ra thước phim "trôi" rất cinematic.'
+    ]
+  },
+  {
+    id: 'water', label: 'Bơi, lặn & thể thao nước', icon: 'i-wave',
+    tagline: 'Chống nước 15m tiêu chuẩn, 60m với Dive Case — và đường ghép mượt cả dưới nước.',
+    rows: [
+      ['Chế độ', 'Video 360° 4K50/6K30 + <b>Dive Case Mode</b> (vuốt xuống màn hình để bật) · Me Mode dưới nước với gậy chuyên dụng'],
+      ['Độ phân giải / FPS', '4K50 hoặc 6K30 · 2.7K60 nếu bơi nhanh, muốn slow-mo'],
+      ['Màu &amp; nét', 'Quay Standard · bật <b>AquaVision 3.0</b> trong App/Studio khi hậu kỳ để khử ánh xanh'],
+      ['Phơi sáng', 'EV 0 · ISO 400–800 · WB Auto · giữ camera trong khoảng 0.5–3m với chủ thể'],
+      ['Âm thanh', 'Mic bị ảnh hưởng khi ướt — thu âm ngoài nếu cần; mic hồi phục sau ~24h phơi khô'],
+      ['Phụ kiện', '<b>Invisible Dive Case</b> (60m, ghép mượt, "vô hình") · Underwater Selfie Stick with Remote · gậy thẳng giữ ngang'],
+      ['An toàn', 'Đóng kín nắp pin/USB (vạch cam không lộ) · <b>tháo lens guard</b> trước khi xuống nước · làm khô hoàn toàn trước khi mở nắp']
+    ],
+    tips: [
+      'Giữ dive case và gậy thẳng hàng để đường ghép dưới nước tối ưu.',
+      'Nước nông, nắng xiên qua sóng: quay ngược nắng nhẹ để có vệt sáng lấp lánh.',
+      'Sau buổi lặn: rửa lại nước ngọt nếu xuống biển, phơi khô tự nhiên.'
+    ]
+  },
+  {
+    id: 'night', label: 'Ban đêm & thiếu sáng', icon: 'i-moon',
+    tagline: 'Ít noise, giữ màu đèn thành phố, chuyển động vẫn mượt.',
+    rows: [
+      ['Chế độ', 'Video 360° (Auto + Low Light Stabilization) · Manual Mode cho kiểm soát chặt · Starlapse cho vệt sao'],
+      ['Độ phân giải / FPS', '6K30 hoặc 4K30 (cảm biến lấy nhiều sáng hơn ở FPS thấp) · tránh 8K30 khi quá tối'],
+      ['Màu &amp; nét', 'Standard · Sharpness Low (giảm vệt noise giả) · Bitrate High'],
+      ['Phơi sáng', 'Manual: Shutter nhanh hơn 1/100s · <b>ISO 100–800</b> · EV 0 → +0.3 · WB 3200–4000K (đèn vàng) / Auto'],
+      ['Hậu kỳ', 'Tick <b>Remove Grain</b> trong Studio · Chromatic Calibration nếu lệch tông hai ống kính'],
+      ['Bổ trợ', 'Bật <b>Jitter Blur Reduction</b> / Motion Blur Reduction · tránh nguồn sáng mạnh chiếu thẳng vào một ống kính'],
+      ['Starlapse', 'Tripod + Manual: Shutter 15–30s, ISO 800–1600, WB 3800–4500K · trời quang, xa ánh đèn đô thị']
+    ],
+    tips: [
+      'Chụp vài frame thử trước khi quay chính thức để canh sáng.',
+      'Đèn neon nhiều màu: WB 4000K cố định cho tông phim điện ảnh.',
+      'Giữ máy hoàn toàn tĩnh khi quay 6K30 ban đêm — rung sẽ bị phóng đại.'
+    ]
+  },
+  {
+    id: 'slowmo', label: 'Slow-motion & Bullet Time', icon: 'i-flash',
+    tagline: 'Khoảnh khắc đỉnh cao được kéo dài: 4× slow-mo và vòng quay 360° quanh đầu.',
+    rows: [
+      ['Chế độ', '<b>Bullet Time</b> (360° xoay quanh đầu) · Me Mode 1080p120 (slow-mo 4×) · Single-Lens 2.7K60/4K60'],
+      ['Độ phân giải / FPS', 'Bullet Time: chọn Resolution + Frame Rate cao nhất khả dụng · Me Mode: 1080p120 · POV: 4K60'],
+      ['Màu &amp; nét', 'Vivid cho cảnh thể thao rực rỡ · Sharpness Medium · Bitrate High'],
+      ['Phơi sáng', 'Ưu tiên ánh sáng mạnh: nắng gắt là lý tưởng · Shutter nhanh · ISO ≤400'],
+      ['Thiết bị', 'Dây đeo Bullet Time hoặc gậy ngắn cầm trên đầu · đứng giữa không gian rộng, xa tường/phông'],
+      ['Thao tác', 'Giữ máy cao hơn đầu, xoay đều và chậm quanh trục · quay 3–5 lần để có 1 cú hoàn hảo']
+    ],
+    tips: [
+      'Bullet Time đẹp nhất khi trời nắng — shutter nhanh cho từng frame sắc nét khi tua chậm.',
+      'Pha nhảy, bốc đầu, tung ván: quay 4K60 rồi tua chậm 40–60% khi dựng.',
+      'Me Mode 1080p120 đã ghép sẵn file mp4 — đăng ngay không cần dựng.'
+    ]
+  },
+  {
+    id: 'hyperlapse', label: 'TimeShift & Hyperlapse', icon: 'i-speed',
+    tagline: 'Tua nhanh dòng chảy thành phố, cung đèo, chuyến phà — mượt như steadicam bay.',
+    rows: [
+      ['Chế độ', '<b>TimeShift</b> 360° (tham số Speed) · hoặc Timelapse cho cảnh tĩnh hoàn toàn'],
+      ['Độ phân giải / FPS', '6K30 tiêu chuẩn · 4K30 nếu quay dài · Speed 4×–8× (lái xe) / 6×–15× (đi bộ)'],
+      ['Màu &amp; nét', 'Standard · Sharpness Medium · Balanced Exposure ON để không nhấp nháy sáng tối'],
+      ['Phơi sáng', 'Auto + Balanced Exposure · EV 0 · WB Auto (tránh WB Manual — dễ lệch tông giữa các đoạn)'],
+      ['Di chuyển', 'Giữ gậy/máy cố định trên một mặt phẳng (ghi-đông, tay cầm) — chuyển động đều là chìa khoá'],
+      ['Thời lượng', 'Quay dài hơn 3–5 lần thời lượng clip mong muốn (ví dụ muốn 20s → quay 1–2 phút)']
+    ],
+    tips: [
+      'Đường thẳng, tốc độ đều cho kết quả tốt nhất — tránh vừa quay vừa đổi hướng đột ngột.',
+      'Kết hợp keyframe khi dựng: đổi góc nhìn dần dần theo hướng di chuyển.',
+      'TimeShift + hoàng hôn trên cung biển = combo triệu view.'
+    ]
+  },
+  {
+    id: 'indoor', label: 'Trong nhà, sự kiện & bất động sản', icon: 'i-home',
+    tagline: 'Ánh sáng đèn phức tạp, không gian chật — nơi WB thủ công và tripod lên ngôi.',
+    rows: [
+      ['Chế độ', 'Video 360° 6K30/8K30 trên tripod · HDR Photo cho ảnh phòng · InstaFrame cho sự kiện'],
+      ['Độ phân giải / FPS', '8K30 nếu đủ sáng · 6K30 cho hội trường · ảnh 29MP INSP/DNG cho môi giới bất động sản'],
+      ['Màu &amp; nét', 'Standard · Sharpness High (kiến trúc cần nét) · AdaptiveTone ON'],
+      ['Phơi sáng', '<b>WB thủ công 3200–4000K</b> (đèn vàng) / 5000K (đèn trắng) · ISO 400–800 · Shutter 1/50–1/100 · EV 0'],
+      ['Metering', 'Ảnh người: <b>Face Priority</b> + Portrait Mode · ảnh phòng: <b>Matrix</b> + HDR Photo'],
+      ['Âm thanh', 'Direction Focus khi phát biểu · Stereo khi quay nhạc/sân khấu · Mic Air cho diễn giả'],
+      ['Bố cục', 'Tripod giữa phòng, camera cao ngang tầm mắt · tránh đứng sát tường (đường ghép)']
+    ],
+    tips: [
+      'Phòng sáng tối không đều: Active HDR cho video, HDR Photo cho ảnh.',
+      'Cửa sổ lớn + đèn trong nhà: WB thủ công là yếu tố quyết định màu da.',
+      'Quay bất động sản: chụp 1–2 ảnh 360°/phòng + 1 clip pan chậm 15s.'
+    ]
+  },
+  {
+    id: 'stream', label: 'Livestream & chia sẻ nhanh', icon: 'i-live',
+    tagline: 'Lên sóng ngay từ hiện trường, hoặc có file dùng ngay mà không cần dựng.',
+    rows: [
+      ['Chế độ', 'Live Streaming qua Insta360 App · InstaFrame 2.0 (video phẳng dùng ngay, không cần reframe)'],
+      ['Độ phân giải / FPS', 'Livestream 1080p · InstaFrame phẳng tới 1080p30 + bản 360° 6K30 dự phòng'],
+      ['Kết nối', 'Wi-Fi băng tần 5GHz · đứng gần router/hotspot · sạc trực tiếp qua USB-C trong lúc phát'],
+      ['Màu &amp; nét', 'Standard · Sharpness Medium · AdaptiveTone ON cho ánh sáng thay đổi liên tục'],
+      ['Âm thanh', 'Voice Enhancement · Mic Air (rời camera tới 300m) · tai nghe Bluetooth để monitor'],
+      ['Dự phòng', 'Ghi đồng thời bản 360° để dựng lại sau nếu livestream bị đứt mạng']
+    ],
+    tips: [
+      'Test đường truyền 2 phút trước giờ lên sóng; chuẩn bị sẵn 4G/5G dự phòng.',
+      'InstaFrame Selfie View tự bám bạn — đi lại tự do trong lúc nói.',
+      'Cần đăng ngay TikTok/Reels? Quay Single-Lens 9:16 4K30 là xong, không cần dựng.'
+    ]
+  }
+];
+
+/* ============ Scenario rendering ============ */
+var listEl = document.getElementById('scenarioList');
+var panelEl = document.getElementById('scenarioPanel');
+
+function renderPanel(sc){
+  var rowsHtml = sc.rows.map(function(r){
+    return '<div class="sc-row"><div class="k"><svg><use href="#i-check"/></svg>' + r[0] + '</div><div class="v">' + r[1] + '</div></div>';
+  }).join('');
+  var tipsHtml = sc.tips.map(function(t){ return '<li>' + t + '</li>'; }).join('');
+  panelEl.innerHTML =
+    '<h3 style="font-size:1.45rem">' + sc.label + '</h3>' +
+    '<p class="sc-tagline">' + sc.tagline + '</p>' +
+    '<div class="sc-rows">' + rowsHtml + '</div>' +
+    '<div class="sc-tips"><h4>Mẹo từ chuyên gia</h4><ul>' + tipsHtml + '</ul></div>';
+}
+
+function selectScenario(id){
+  var sc = scenarios.filter(function(s){ return s.id === id; })[0] || scenarios[0];
+  Array.prototype.forEach.call(listEl.children, function(b){
+    b.classList.toggle('active', b.dataset.scenario === sc.id);
+    b.setAttribute('aria-selected', b.dataset.scenario === sc.id ? 'true' : 'false');
+  });
+  renderPanel(sc);
+}
+
+scenarios.forEach(function(sc, i){
+  var b = document.createElement('button');
+  b.className = 'sc-btn' + (i === 0 ? ' active' : '');
+  b.dataset.scenario = sc.id;
+  b.setAttribute('role', 'tab');
+  b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  b.innerHTML = '<svg><use href="#' + sc.icon + '"/></svg>' + sc.label;
+  b.addEventListener('click', function(){ selectScenario(sc.id); });
+  listEl.appendChild(b);
+});
+renderPanel(scenarios[0]);
+
+/* ============ Scrollspy ============ */
+var navLinks = Array.prototype.slice.call(document.querySelectorAll('#mainNav a'));
+var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+if ('IntersectionObserver' in window && sections.length){
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        var id = '#' + e.target.id;
+        navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === id); });
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  sections.forEach(function(s){ spy.observe(s); });
+}
+
+/* ===== Hero 3D model interaction ===== */
+(function(){
+  var scene = document.getElementById('scene3d');
+  var model = document.getElementById('model3d');
+  if(!scene || !model) return;
+  var rx = -14, ry = 26, dragging = false, lastX = 0, lastY = 0, idle = 0;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function down(e){
+    dragging = true; model.classList.add('dragging'); idle = 0;
+    var t = e.touches ? e.touches[0] : e; lastX = t.clientX; lastY = t.clientY;
+  }
+  function move(e){
+    if(!dragging) return;
+    var t = e.touches ? e.touches[0] : e;
+    ry += (t.clientX - lastX) * 0.4;
+    rx -= (t.clientY - lastY) * 0.3;
+    rx = Math.max(-42, Math.min(40, rx));
+    lastX = t.clientX; lastY = t.clientY;
+    if (e.cancelable) e.preventDefault();
+  }
+  function up(){ dragging = false; model.classList.remove('dragging'); idle = 0; }
+  scene.addEventListener('mousedown', down);
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', up);
+  scene.addEventListener('touchstart', down, {passive:true});
+  window.addEventListener('touchmove', move, {passive:false});
+  window.addEventListener('touchend', up);
+  function frame(ts){
+    if(!dragging){
+      idle++;
+      if(!reduced && idle > 140) ry += 0.14;
+    }
+    var fy = reduced ? 0 : Math.sin((ts || 0) / 1000 * 0.8) * 7;
+    model.style.transform = 'translateY(' + fy.toFixed(2) + 'px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
